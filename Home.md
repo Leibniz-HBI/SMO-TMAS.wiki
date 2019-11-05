@@ -19,7 +19,7 @@ To start off, the tutorial will give some background on Shiny apps and its appli
 # Background
 
 ## What is Shiny
-Shiny is a complementary package for R [see @r_core_team_r:_2019], which allows to convert R-scripts into user-friendly, interactive web apps [see @fawcett_using_2018]. It was developed by Winston Chang, Joe Cheng, J. J Allaire, Yihui Xie and Jonathan McPherson [@chang_shiny:_2019] and is available for free on [*GitHub*](https://github.com/rstudio/shiny) and on the Comprehensive R Archive Network [*CRAN*](www.CRAN.R-project.org/package=shiny)] ^[CRAN is a network ftp and web servers that store identical, up-to-date versions of code and documentation for R [@sudhamathy_r_2019: 300].], the official packages repository for R. In particular, Shiny allows to build apps straight from R without using any other web programming languages. In other words, no HTML/CSS/JavaScript or other web development knowledge is required to develop a Shiny app. These apps can be maintained by a local computer or by a web server running R. Hosting apps on a web server is particularly useful, as users can easily interact with the app through a browser.
+Shiny is a complementary package for R [see @r_core_team_r:_2019], which allows to convert R-scripts into user-friendly, interactive web apps [see @fawcett_using_2018]. It was developed by Winston Chang, Joe Cheng, J. J Allaire, Yihui Xie and Jonathan McPherson [@chang_shiny:_2019] and is available for free on [*GitHub*](https://github.com/rstudio/shiny) and on the Comprehensive R Archive Network [*CRAN*](www.CRAN.R-project.org/package=shiny)], the official packages repository for R. In particular, Shiny allows to build apps straight from R without using any other web programming languages. In other words, no HTML/CSS/JavaScript or other web development knowledge is required to develop a Shiny app. These apps can be maintained by a local computer or by a web server running R. Hosting apps on a web server is particularly useful, as users can easily interact with the app through a browser.
 
 ## How can Shiny be used
 Shiny is a basic but very flexible way of making data available and it can be used in a variaty of settings. Both simple and easy to develop apps as well as complex interactive apps with customized CSS and Javascript elements can be developed with Shiny. An overview of existing Shiny apps can be found in the official [*Shiny Showcase*](https://shiny.rstudio.com/gallery/) on the Shiny web site [see @r_shiny_r_2017]. In addition, there is a vibrant community of Shiny app developers who share their code and knowledge on [*GitHub*](https://github.com/), [*Stack Overflow*](https://stackoverflow.com) or other web sites.
@@ -469,7 +469,7 @@ After establishing the most suitable methods od data analysis, the respective co
 
 ### Creating an interactive table of the collected tweets
 
-A tweet is formed of attributes written in JSON ^[JSON (JavaScript Object Notation) is a lightweight data-interchange format [@sudhamathy_r_2019: 303].] structure and the Twitter API not only provided the tweet text itself but also additional metadata such as the username and numerical ID of the sender and a time stamp indicating when the tweet was sent. Further useful metadata included the user description, the number of followers and posted tweets as well as the user creation date. In addition, a structural analysis of the scrapped data revealed important insights such as the number of active days and how many times each user was mentioned in the sampled tweets. Finally, it was also possible to identify whether these mentions represent retweets (i.e. tweet starting with RT @-user MT @-user, via @-user, or @-user: quoted text) or direct mentions and replies (tweet starting with @-user and is not followed by quoted text or @-user within the tweet text). All captured features are described in more detail in the **Table** below.
+A tweet is formed of attributes written in JSON (JavaScript Object Notation) structure and the Twitter API not only provided the tweet text itself but also additional metadata such as the username and numerical ID of the sender and a time stamp indicating when the tweet was sent. Further useful metadata included the user description, the number of followers and posted tweets as well as the user creation date. In addition, a structural analysis of the scrapped data revealed important insights such as the number of active days and how many times each user was mentioned in the sampled tweets. Finally, it was also possible to identify whether these mentions represent retweets (i.e. tweet starting with RT @-user MT @-user, via @-user, or @-user: quoted text) or direct mentions and replies (tweet starting with @-user and is not followed by quoted text or @-user within the tweet text). All captured features are described in more detail in the **Table** below.
 
 :Available Tweet Data 
 
@@ -478,17 +478,17 @@ A tweet is formed of attributes written in JSON ^[JSON (JavaScript Object Notati
 | Text | Tweet text | Twitter API |
 | Sender | Twitter username, real name and numerical ID | Twitter API |
 | Time stamps | Tweet creation date and user creation date | Twitter API |
-| Profile information | User description and URL included bio ^[Bio is a short self-described description that appears in the profile to characterize a user [@twitter_twitter_2019-1].] | Twitter API | 
+| Profile information | User description and URL included bio | Twitter API | 
 | Total tweets | Total number of posts in account's lifetime | Twitter API |
 | Followers | Number of followers of each user | Twitter API |
 | Friends | Number of followees | Twitter API |
-| Listed | Number of lists ^[Twitter users can create lists of other accounts to follow individual accounts as groups (e.g. a list of coworkers or celebrities). Twitter lists contain a timeline of tweets from the accounts that were added to the list [@twitter_twitter_2019-1].] user has created in account's lifetime | Twitter API |
+| Listed | Number of lists user has created in account's lifetime | Twitter API |
 | Likes | Number of tweets user has liked in account's lifetime | Twitter API |
 | Source | Client used to send the tweet | Twitter API |
 | Language | Tweet and user language | Twitter API |
 | Reply | User name and status ID if tweet was posted in reply | Twitter API |
 | Location | Geo-location of the sender | Twitter API |
-| Verified | Verified account status ^[Verification is a process whereby an account receives a blue check mark to indicate that the creator is a legitimate source. Verified accounts often include public figures and users who have experienced identity confusion [@twitter_twitter_2019-1].] 
+| Verified | Verified account status ] 
  | Twitter API |
 
 \begin{center}
@@ -657,7 +657,7 @@ word_frequency <- function(temp_tweets){
 
 ### Creating a network of usernames and hashtags
 
-Lastly, network functions were created using quanteda’s `fcm()` and `textplot_network()` operations, to perform a visual analysis of the collected tweets in terms of co-occurrences of usernames and hashtags [see @kohei_example:_2018]. The code starts with the construction of a corpus and document-feature matrix [DFM] ^[A document-term matrix or term-document matrix is a mathematical matrix that describes the frequency of terms that occur in a collection of documents [@sudhamathy_r_2019: 307].], before extracting the 50 most frequently mentioned users and hashtags.  Afterwards, a feature-occurrence matrix [FCM] ^[A feature co-occurrence matrix records number of co-occurances of tokens. This is a special object in quanteda, but behaves similarly to a DFM [see @benoit_quanteda:_2018].] is created in order to visualize the networks as shown below:
+Lastly, network functions were created using quanteda’s `fcm()` and `textplot_network()` operations, to perform a visual analysis of the collected tweets in terms of co-occurrences of usernames and hashtags [see @kohei_example:_2018]. The code starts with the construction of a corpus and document-feature matrix [DFM], before extracting the 50 most frequently mentioned users and hashtags.  Afterwards, a feature-occurrence matrix [FCM] is created in order to visualize the networks as shown below:
 ```{r eval=FALSE, include=TRUE}
 ### Creating a network of usernames
 top_users <- function(temp_tweets){
