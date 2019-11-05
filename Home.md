@@ -471,7 +471,7 @@ After establishing the most suitable methods od data analysis, the respective co
 
 A tweet is formed of attributes written in JSON (JavaScript Object Notation) structure and the Twitter API not only provided the tweet text itself but also additional metadata such as the username and numerical ID of the sender and a time stamp indicating when the tweet was sent. Further useful metadata included the user description, the number of followers and posted tweets as well as the user creation date. In addition, a structural analysis of the scrapped data revealed important insights such as the number of active days and how many times each user was mentioned in the sampled tweets. Finally, it was also possible to identify whether these mentions represent retweets (i.e. tweet starting with RT @-user MT @-user, via @-user, or @-user: quoted text) or direct mentions and replies (tweet starting with @-user and is not followed by quoted text or @-user within the tweet text). All captured features are described in more detail in the **Table** below.
 
-:Available Tweet Data 
+**Table: Available Tweet Data** 
 
 | **Information** | **Description** | **Source** |
 | --- | --------------------- | --- |
@@ -488,12 +488,9 @@ A tweet is formed of attributes written in JSON (JavaScript Object Notation) str
 | Language | Tweet and user language | Twitter API |
 | Reply | User name and status ID if tweet was posted in reply | Twitter API |
 | Location | Geo-location of the sender | Twitter API |
-| Verified | Verified account status ] 
- | Twitter API |
+| Verified | Verified account status | Twitter API |
 
-\begin{center}
 Note: All of the information is provided at the time of capturing the tweet.
-\end{center}
 
 The `pull_tweets`, `pull_topics` ans `pull_stream` functions programmed in the Data Preparation and Processing Section [(see Section 4.1.2](#collecting-tweets-of-specific-twitter-handles), 
 [Section 4.1.3](#collecting-tweets-containing-specific-keywords-ashtags), and [Section 4.1.4)](#collecting-live-tweets), return a list of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package dplyr [see @wickham_dplyr:_2019] and the tweet creation date converted to show week days, hours and months separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. With the DT package [see @xie_dt:_2019] the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
