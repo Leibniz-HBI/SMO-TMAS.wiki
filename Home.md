@@ -80,7 +80,7 @@ shiny::tags
 #Shows all 110 HTML tags available to customize the UI
 ```
 
-These HTML tags are added as arguments to the fluidPage() section in the UI component as shown in the following code block, which creates a customized multi-page layout app:
+These HTML tags are added as arguments to the `fluidPage()` section in the UI component as shown in the following code block, which creates a customized multi-page layout app:
 ```{r eval=FALSE, include=TRUE}
 ui <- fluidPage(
 navbarPage('',                                            # No title on top of the page
@@ -118,7 +118,7 @@ shinyApp(ui = ui, server = server)
 ### Adding Inputs to the UI Component
 Inputs are reactive objects (so called widgets) that the user of the app can toggle such as buttons, checkboxes, sliders, drop down menus or inputs such as text, files, numbers, dates or passwords.
 
-Similar to the HTML tags the input functions are added as arguments to the fluidPage() section and take the following basic syntax:
+Similar to the HTML tags the input functions are added as arguments to the `fluidPage()` section and take the following basic syntax:
 ```{r eval=FALSE, include=TRUE}
 ui <- fluidPage(sliderInput(
 #Specifiying the input function (a slider in this case)
@@ -190,14 +190,14 @@ shinyApp(ui = ui, server = server)
 ### Adding Outputs to the UI Component
 Outputs are reactive objects that the user see as a result of their inputs such as:
 
-* Tables: tableOutput(), dataTableOutput()
-* raw HTML: htmlOutput()
-* Images: imageOutput()
-* Plots: plotOutput()
-* Text: textOutput(), verbatimTextOutput()
-* Shiny UI elements: uiOutput()
+* Tables: `tableOutput()`, `dataTableOutput()`
+* raw HTML: `htmlOutput()`
+* Images: `imageOutput()`
+* Plots: `plotOutput()`
+* Text: `textOutput()`, `verbatimTextOutput()`
+* Shiny UI elements: `uiOutput()`
 
-The output functions are also added as arguments to the fluidPage() section and take the following basic syntax:
+The output functions are also added as arguments to the `fluidPage()` section and take the following basic syntax:
 ```{r eval=FALSE, include=TRUE}
 ui <- fluidPage(plotOutput(
 #Specifiying the output function (a plot in this case)
@@ -209,22 +209,22 @@ outputId = 'hist',
 #Further output function specific arguments
 #Specific arguments can be found by looking at the help page (e.g. ?plotOutput)
 ```
-Placing an output function in the UI component tells Shiny where to display an object. But the instructions of how to build the object are still missing
-These instructions have to be provided in the server component as shown below.
+Placing an output function in the UI component tells Shiny where to display an object. But the instructions of how to build the object are still missing. These instructions have to be provided in the server component as shown below.
 
 ## Server Component 
 The server function contains instructions on how to assemble inptus into outputs. It plays a special role in the Shiny process as it builds a list-like object that contains all of the code needed to update the R objects in an app. Each R object needs to have its own entry in the list [see @r_shiny_r_2017].
 
 There are three basic rules to write the server function:
 
-1) Save output objects to output: Output objects have to be saved to output$
-2) Build the output with render(): Output objects have to be built with a render function
-3) Save input objects to input: Access input values with input$
+1) Save output objects to `output$`: Output objects have to be saved using `output$`;
+2) Build the output with `render()`: Output objects have to be built with a render function; and
+3) Save input objects to `input$`: Input values have to be accessed with `input$`.
 
 These rules are explained separately and in more detail in the following three sub-sections.
 
-1) Saving output objects to output$
-To incude outputs in a Shiny app, the output objects specified in the UI component have to be saved in the server function as output$outputId:
+1) Saving output objects to `output$`
+
+To incude outputs in a Shiny app, the output objects specified in the UI component have to be saved in the server function as `output$outputId`:
 ```{r eval=FALSE, include=TRUE}
 server <- function(input, output) {
 output$hist <- ... }
@@ -235,17 +235,17 @@ output$hist <- ... }
 
 The render function assembles output objects into HTML for their final appearance and keeps track of their reactions and reactivity. In other words, the server function creates reactivity by using inputs to build rendered outputs [see @r_shiny_r_2017]. 
 
-The following render() functions are available:
+The following `render()` functions are available:
 
-* Tables (data frame, matrix, other table like structures): renderTable(), renderDataTable()
-* Raw html: htmlOutput()
-* Images (saved as a link to a source file): renderImage()
-* Plots: renderPlot()
-* Text: renderText()
-* Shiny UI elements such as Shiny tag objects or HTML: renderUI()
-* Code blocks of printed output: renderPrint()
+* Tables (data frame, matrix, other table like structures): `renderTable()`, `renderDataTable()`
+* Raw html: `htmlOutput()`
+* Images (saved as a link to a source file): `renderImage()`
+* Plots: `renderPlot()`
+* Text: `renderText()`
+* Shiny UI elements such as Shiny tag objects or HTML: `renderUI()`
+* Code blocks of printed output: `renderPrint()`
 
-Each output entry in the UI component should contain the output of one of the above render functions and each render function takes a single argument: an R expression surrounded by braces {} as shown the following code chunk. The expression will be re-run every time a user changes the value of a widget in order to update the output object [see @r_shiny_r_2017].
+Each output entry in the UI component should contain the output of one of the above render functions and each render function takes a single argument: an R expression surrounded by braces `{}` as shown the following code chunk. The expression will be re-run every time a user changes the value of a widget in order to update the output object [see @r_shiny_r_2017].
 ```{r eval=FALSE, include=TRUE}
 server <- function(input, output) {
 output$hist <- renderPlot({  })
@@ -255,16 +255,16 @@ output$hist <- renderPlot({  })
 #hist has to be specified as output in the UI component
 ```
 
-3) Saving input objects to input$:
+3) Saving input objects to `input$`:
 
-To create an interactive Shiny app, the values of input objects have to be connected to output objects. The current values of input objects are saved under the inputId specified in the UI component. To customize outputs based in these current input values, the have to be saved in the server function as input$inputId. Shiny will then automatically make an object reactive if the object uses an input value. Shiny tracks which outputs depend on which widgets. When a user changes a widget, Shiny will rebuild all of the outputs that depend on the widget, using the new value of the widget as it goes. As a result, the rebuilt objects will be completely up-to-date.
+To create an interactive Shiny app, the values of input objects have to be connected to output objects. The current values of input objects are saved under the inputId specified in the UI component. To customize outputs based in these current input values, the have to be saved in the server function as `input$inputId`. Shiny will then automatically make an object reactive if the object uses an input value. Shiny tracks which outputs depend on which widgets. When a user changes a widget, Shiny will rebuild all of the outputs that depend on the widget, using the new value of the widget as it goes. As a result, the rebuilt objects will be completely up-to-date.
 
 For example, the code junk below creates a basic Shiny app with a reactive histogram output by calling the value of a slider input function called num:
 ```{r eval=FALSE, include=TRUE}
 library(shiny)
 ui <- fluidPage(
-titlePanel('Using Interactive Shiny Apps for Social Science Research: 
-                          Methodological Considerations and Practical Applications'),
+titlePanel('Developing a web-based Twitter Mining and Analysis Suite
+                          using R and Shiny'),
 sidebarLayout( 
   sidebarPanel(
     p(em('Tutorial written by Jason Young')), 
@@ -298,15 +298,15 @@ No matter how one arranges to share a Shiny app, it has to be saved in a standar
 ### Sharing Shiny apps as R scripts
 App.R scripts can be shared as files by dicectly sendig them to specific users or by hosting them online. Shiny has three built in commands that make it easy to launch App.R scripts in R that are hosted online [see @r_shiny_r_2017]: 
 
-* runUrl: Will download and launch a Shiny app in R straight from a weblink. To use runUrl, a Shiny app’s directory has to be saved as a zip file which is hosted at its own link on a web page. Anyone with access to the link can launch the app from inside R by running the following code:
+* `runUrl()`: Will download and launch a Shiny app in R straight from a weblink. To use `runUrl`, a Shiny app’s directory has to be saved as a zip file which is hosted at its own link on a web page. Anyone with access to the link can launch the app from inside R by running the following code:
 ```{r eval=FALSE, include=TRUE}
 runUrl( "<specific weblink>")
 ```
-* runGitHub: Will download and launch a Shiny app in R straight from [*GitHub*](www.github.com). To share an app through GitHub, an app.R file has to be stored in a GitHub project repository, along with any supplementary files. Users can launch the app by running:
+* `runGitHub()`: Will download and launch a Shiny app in R straight from [*GitHub*](www.github.com). To share an app through GitHub, an app.R file has to be stored in a GitHub project repository, along with any supplementary files. Users can launch the app by running:
 ```{r eval=FALSE, include=TRUE}
 runGitHub( "<specific repository name>", "<specific user name>")
 ```
-* runGist: Will download and launch a Shiny app in R straight from [*GitHub Gist*](https://gist.github.com). Gist is a service offered by Github that allows to share files online, in anonymous way. To  share an app via Gist the app.R file has to be uploaded to the gist web page which will then provide an anonymous URL to share the app, wich can be launch with the following code:
+* `runGist()`: Will download and launch a Shiny app in R straight from [*GitHub Gist*](https://gist.github.com). Gist is a service offered by Github that allows to share files online, in anonymous way. To  share an app via Gist the app.R file has to be uploaded to the gist web page which will then provide an anonymous URL to share the app, wich can be launch with the following code:
 ```{r eval=FALSE, include=TRUE}
 runGist("<specific gist number>") 
 #"<specific gist number>" is the number that appears at the end of Gist’s web address.
@@ -344,7 +344,7 @@ To enable easy and customized data access the app has to be connected to Twitter
 * [*streamR*](https://github.com/pablobarbera/streamR): A package designed by Pablo Barbera to connect to Twitter's stream API. The package is deprecated as it was last revised in 2018.
 * [*RTwitterAPI*](https://github.com/joyofdata/RTwitterAPI): A package designed by Raffael Vogler to connect to Twitter's REST API. The package is deprecated as it was not updated since 2014.
 
-After reviewing all packages, it was decided to harvest tweets with rtweet [see @kearney_rtweet:_2019] as it is the only regularly updated package, which allows to connect both to Twitter’s REST and stream APIs. In order to seamlessly embed rtweet into the app, functions have to be programmed that automatically enable the Twitter authentication and API query. The code development of these functions is shown in the next sections.
+After reviewing all packages, it was decided to harvest tweets with `rtweet` [see @kearney_rtweet:_2019] as it is the only regularly updated package, which allows to connect both to Twitter’s REST and stream APIs. In order to seamlessly embed `rtweet into the app, functions have to be programmed that automatically enable the Twitter authentication and API query. The code development of these functions is shown in the next sections.
 
 ### Enabling Twitter authentication 
 
