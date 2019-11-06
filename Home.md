@@ -14,12 +14,12 @@ In particular, the tutorial will provide a hands-on introduction with codes and 
 1) What are the functionalities, operating principles and capabilities of Shiny apps?
 2) How can a Shiny app facilitate Twitter Data collection and analysis for non-technical users?
 
-To start off, the tutorial will give some background on Shiny apps and its application possibilities in the Background Chapter. The How To Chapter then provides an introductory tutorial on how to build a basic Shiny app and the Practical Application Chapter focuses on practical application by developing a Shiny app to harvest and visualize Twitter data.
+To start off, the tutorial will give some background on Shiny apps and their application possibilities in the Background Chapter. The How-To Chapter then provides an introductory tutorial on building Shiny apps and the Practical Application Chapter sets out the development of the Twitter Mining and Analysis SMO-TMAS app.
 
 # Background
 
 ## What is Shiny
-Shiny is a complementary package for R [see @r_core_team_r:_2019], which allows to convert R-scripts into user-friendly, interactive web apps [see @fawcett_using_2018]. It was developed by Winston Chang, Joe Cheng, J. J Allaire, Yihui Xie and Jonathan McPherson [@chang_shiny:_2019] and is available for free on [*GitHub*](https://github.com/rstudio/shiny) and on the Comprehensive R Archive Network [[*CRAN*](www.CRAN.R-project.org/package=shiny)], the official packages repository for R. In particular, Shiny allows to build apps straight from R without using any other web programming languages. In other words, no HTML/CSS/JavaScript or other web development knowledge is required to develop a Shiny app. These apps can be maintained by a local computer or by a web server running R. Hosting apps on a web server is particularly useful, as users can easily interact with the app through a browser.
+Shiny is a complementary package for R, which allows to convert R-scripts into user-friendly, interactive web apps [see @fawcett_using_2018]. It was developed by Winston Chang, Joe Cheng, J. J Allaire, Yihui Xie and Jonathan McPherson and is available for free on [*GitHub*](https://github.com/rstudio/shiny) and on the Comprehensive R Archive Network [[*CRAN*](www.CRAN.R-project.org/package=shiny)], the official packages repository for R. Shiny allows to build apps straight from R without having to use any other web programming languages. In other words, no HTML/CSS/JavaScript or other web development knowledge is required to develop a Shiny app. These apps can be maintained by a local computer or by a web server running R. Hosting apps on a web server is particularly useful, as users can easily interact with the app through a browser.
 
 ## How can Shiny be used
 Shiny is a basic but very flexible way of making data available and it can be used in a variaty of settings. Both simple and easy to develop apps as well as complex interactive apps with customized CSS and Javascript elements can be developed with Shiny. An overview of existing Shiny apps can be found in the official [*Shiny Showcase*](https://shiny.rstudio.com/gallery/) on the Shiny web site [see @r_shiny_r_2017]. In addition, there is a vibrant community of Shiny app developers who share their code and knowledge on [*GitHub*](https://github.com/), [*Stack Overflow*](https://stackoverflow.com) or other web sites.
@@ -29,9 +29,9 @@ Shiny has been used successfully to facilitate learning and teaching in various 
 In a nutshell, Shiny offers interactive environments to: 
 
 * visualize raw data and results of data analysis;
-* let users run their own data analysis or visualization; and
-* collect data from the users.
-
+* let users run their own data analysis or visualization;
+* share and present interactive research results; and
+* collect data from app-users and from web Application Programming Interfaces [APIs] (with respective supplementary R-packages).
 # How to build a basic Shiny app
 
 There is a large and active Shiny developer community and there are many useful teaching aids and tutorials to learn how to build Shiny apps for free such as [*Shiny Fundamentals with R*](https://www.datacamp.com/tracks/shiny-fundamentals-with-r) provided by DataCamp, [*Learn Shiny*](https://shiny.rstudio.com) available on the official Shiny web site or [*Building Shiny Apps*](http://deanattali.com/blog/building-shiny-apps-tutorial/) a by Dean Attali. R Studio also provides a handy [*cheatsheet*](https://rstudio.com/resources/cheatsheets/) on the RStudio web site to remember all the specific coding details. In addition, the Shiny package also has eleven built-in, self-contained Shiny apps as examples to demonstrate how Shiny works. The examples can be accessed with the following code:
@@ -40,26 +40,26 @@ library(shiny)
 runExample()
 #Shows the name of the 11 examples
 runExample("02_text")
-#Selecting desired valid example
+#Selecting desired example
 ```
 
 ## Basic Structure of a Shiny app
-Eventhough elaborarted Shiny apps can get complex, each Shiny app fundamentally consists of the following three main components:
+Even though elaborated Shiny apps can get very complex, each Shiny app fundamentally consists of the following three main components:
 
-1) User Interface [UI] component: Consisting of specific input and output functions written in R generating html code for the layout of the app
-2) Server Instruction component: Contains instructions on how to assemble inptus into outputs in order to build an app.
+1) User Interface [UI] component: Consisting of specific input and output functions written in R generating HTML code for the layout of the app;
+2) Server Instruction component: Contains instructions on how to assemble inputs into outputs in order to build an app; and
 3) shinyApp component: Knits the UI and server instructions together using to create Shiny app objects.
 
 Template that will launch an empty app that serves as foundation for every Shiny app:
 ```{r eval=FALSE, include=TRUE}
 library(shiny)
 ui <- fluidPage() 
-#1) UI component consisting of *Input() functions and *Output() functions 
-#written R generating html code
+# 1) UI component consisting of *Input() functions and *Output() functions 
+# written in R generating HTML code
 server <- function(input, output) {}
-#2) Server instructions component
+# 2) Server instructions component
 shinyApp(ui = ui, server = server)
-#3) shinyApp component
+# 3) shinyApp component
 ```
 
 ## User Interface [UI] component
@@ -67,14 +67,14 @@ shinyApp(ui = ui, server = server)
 ### Customizing the Layout of the UI Component
 Shiny uses the function fluidPage to create a display that automatically adjusts to the dimensions of a user’s browser window. The UI of an app can be costumized by placing the following elements in the fluidPage function:
 
-* Title: titlePanel()
-* Sidebar: sidebarLayout(sidebarPanel(),mainPanel("main panel"))
-* Multi-page layout including a navigation bar: navbarPage()
-* Grid system layout: fluidRow(column ())
+* Title: `titlePanel()`;
+* Sidebar: `sidebarLayout(sidebarPanel(),mainPanel())`;
+* Multi-page layout including a navigation bar: `navbarPage()`; and
+* Grid system layout: `fluidRow(column())`.
 
 More advanced layout options are shown in the [*Shiny Application Layout Guide*](https://shiny.rstudio.com/articles/layout-guide.html) available on the official Shiny web site. 
 
-After choosing a basic layout option, further content can be added to a Shiny app by placing Shiny’s HTML tag functions inside the above listed Panel functions. These HTML tag functions parallel common HTML5 tags. The full Shiny HTML tags glossary can be found in the shiny::tags object, which contains 110 HTML tags:
+After choosing a basic layout option, further content can be added to a Shiny app by placing Shiny’s HTML tag functions inside the above listed Panel functions. These HTML tag functions parallel common HTML5 tags. The full Shiny HTML tags glossary can be found in the `shiny::tags` object, which contains 110 HTML tags:
 ```{r eval=FALSE, include=TRUE}
 shiny::tags
 #Shows all 110 HTML tags available to customize the UI
