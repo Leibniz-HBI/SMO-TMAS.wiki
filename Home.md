@@ -7,7 +7,7 @@ This tutorial describes the theory, development and practical use of Shiny, whic
 
 # Introduction
 
-The goal of this tutorial is to explore the capabilities of Shiny apps for social science research by providing an understanding of the functionalities and operating principles of Shiny. This will be demonstrated based on a practical case by developing a basic Shiny app that makes it easy for non-technical users to scrape and analyze Twitter data. 
+The goal of this tutorial is to explore the capabilities of Shiny apps for social science research by providing an understanding of the functionalities and operating principles of Shiny. This will be demonstrated based on a practical case by developing a basic Shiny app that makes it easy for non-tech-savvy users to scrape and analyze Twitter data. 
 
 In particular, the tutorial will provide a hands-on introduction with codes and practical tutorials to answer the following two questions:
 
