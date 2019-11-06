@@ -66,7 +66,7 @@ shinyApp(ui = ui, server = server)
 ## User Interface [UI] component
 
 ### Customizing the Layout of the UI Component
-Shiny uses the function fluidPage to create a display that automatically adjusts to the dimensions of a user’s browser window. The UI of an app can be customized by placing the following elements in the fluidPage function ([R Shiny](https://shiny.rstudio.com/tutorial/written-tutorial/lesson2/)):
+Shiny uses the function fluidPage to create a display that automatically adjusts to the dimensions of a user’s browser window. The UI of an app can be customized by placing the following elements in the fluidPage function ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson2/)):
 
 * Title: `titlePanel()`;
 * Sidebar: `sidebarLayout(sidebarPanel(),mainPanel())`;
@@ -213,7 +213,7 @@ outputId = 'hist',
 Placing an output function in the UI component tells Shiny where to display an object. But the instructions of how to build the object are still missing. These instructions have to be provided in the server component as shown below.
 
 ## Server Component 
-The server function contains instructions on how to assemble inptus into outputs. It plays a special role in the Shiny process as it builds a list-like object that contains all of the code needed to update the R objects in an app. Each R object needs to have its own entry in the list see ([R Shiny](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/)).
+The server function contains instructions on how to assemble inptus into outputs. It plays a special role in the Shiny process as it builds a list-like object that contains all of the code needed to update the R objects in an app. Each R object needs to have its own entry in the list (see [R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/)).
 
 There are three basic rules to write the server function:
 
@@ -234,7 +234,7 @@ output$hist <- ... }
 
 2) Building objects to display with render 
 
-The render function assembles output objects into HTML for their final appearance and keeps track of their reactions and reactivity. In other words, the server function creates reactivity by using inputs to build rendered outputs ([R Shiny](https://shiny.rstudio.com/tutorial/written-tutorial/lesson4/)). 
+The render function assembles output objects into HTML for their final appearance and keeps track of their reactions and reactivity. In other words, the server function creates reactivity by using inputs to build rendered outputs ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson4/)). 
 
 The following `render()` functions are available:
 
@@ -246,7 +246,7 @@ The following `render()` functions are available:
 * Shiny UI elements such as Shiny tag objects or HTML: `renderUI()`
 * Code blocks of printed output: `renderPrint()`
 
-Each output entry in the UI component should contain the output of one of the above render functions and each render function takes a single argument: an R expression surrounded by braces `{}` as shown the following code chunk. The expression will be re-run every time a user changes the value of a widget in order to update the output object ([R Shiny](https://shiny.rstudio.com/tutorial/written-tutorial/lesson4/)).
+Each output entry in the UI component should contain the output of one of the above render functions and each render function takes a single argument: an R expression surrounded by braces `{}` as shown the following code chunk. The expression will be re-run every time a user changes the value of a widget in order to update the output object ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson4/)).
 ```{r eval=FALSE, include=TRUE}
 server <- function(input, output) {
 output$hist <- renderPlot({  })
@@ -297,7 +297,7 @@ Every Shiny app is maintained by a computer running R. In the template example a
 No matter how one arranges to share a Shiny app, it has to be saved in a standardized format: The app either has to be contained in a single app.R script or as two separate scripts (ui.R and server.R), which live in one directory with every file the app needs. Saving the app in two separate files used to be the only method of creating a Shiny app and it can still be useful when building a more complicated app, as it allows us to separate the UI (ui.R) from the server logic (server.R).
 
 ### Sharing Shiny apps as R scripts
-App.R scripts can be shared as files by dicectly sendig them to specific users or by hosting them online. Shiny has three built in commands that make it easy to launch App.R scripts in R that are hosted online [([R Shiny](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/)): 
+App.R scripts can be shared as files by dicectly sendig them to specific users or by hosting them online. Shiny has three built in commands that make it easy to launch App.R scripts that are hosted online ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/)): 
 
 * `runUrl()`: Will download and launch a Shiny app in R straight from a weblink. To use `runUrl`, a Shiny app’s directory has to be saved as a zip file which is hosted at its own link on a web page. Anyone with access to the link can launch the app from inside R by running the following code:
 ```{r eval=FALSE, include=TRUE}
@@ -323,13 +323,13 @@ After establishing the Shiny app basics, the remainder of this tutorial is dedic
 
 # Practical Application: Developing a Shiny App to Collect and Visualize Twitter Data 
 
-Over the past decade, social media have created a new form of public political interaction that is distorting the boundaries of long-established processes of political discourse, information diffusion and agenda-setting in Western democracies ([Weimann and Brosius 2017: 76](http://www.jbe-platform.com/content/journals/10.1075/asj.1.1.06wei)). Twitter plays a special role in this transformation and has become an integrated part of an emerging hybrid political communication system in which political issues are publicly negotiated and commented by journalists, political elites and ordinary citizens ([Stier et al. 2018: 51](https://www.tandfonline.com/doi/full/10.1080/10584609.2017.1334728); [Ausserhofer and Maireder 2013: 291](http://www.tandfonline.com/doi/abs/10.1080/1369118X.2012.756050)). The widespread use of social media has not only transformed the public sphere but also created vast amounts of data traces, which allows researchers to monitor and compare human behavior and communication at unprecedented sizes and time scales. This has led to an emerging field of computational social sciences, which seeks to test hypotheses drawn from social science theories with the use of large-scale digital data sets (@lazer_social_2009; @gonzalez-bailon_social_2013). At the same time, due to recent data breach scandals such as Cambridge Analytica, access to social media data is increasingly restricted by platform providers through tightened controls and rising technolocigal hurdles. This shift provides new challenges for social scientists who seek to analyze public posts with a purpose of better understanding human interaction and leads to a growing gap between scholars, who have been doing more qualitative research, and computational social science scholars, who work with big data. 
+Over the past decade, social media have created a new form of public political interaction that is distorting the boundaries of long-established processes of political discourse, information diffusion and agenda-setting in Western democracies ([Weimann and Brosius 2017: 76](http://www.jbe-platform.com/content/journals/10.1075/asj.1.1.06wei)). Twitter plays a special role in this transformation and has become an integrated part of an emerging hybrid political communication system in which political issues are publicly negotiated and commented by journalists, political elites and ordinary citizens ([Stier et al. 2018: 51](https://www.tandfonline.com/doi/full/10.1080/10584609.2017.1334728); [Ausserhofer and Maireder 2013: 291](http://www.tandfonline.com/doi/abs/10.1080/1369118X.2012.756050)). The widespread use of social media has not only transformed the public sphere but also created vast amounts of data traces, which allows researchers to monitor and compare human behavior and communication at unprecedented sizes and time scales. This has led to an emerging field of computational social sciences, which seeks to test hypotheses drawn from social science theories with the use of large-scale digital data sets ([Lazer et al. 2009](http://www.sciencemag.org/cgi/doi/10.1126/science.1167742); [González-Bailón 2013](http://doi.wiley.com/10.1002/1944-2866.POI328)). At the same time, due to recent data breach scandals such as Cambridge Analytica, access to social media data is increasingly restricted by platform providers through tightened controls and rising technolocigal hurdles. This shift provides new challenges for social scientists who seek to analyze public posts with a purpose of better understanding human interaction and leads to a growing gap between scholars, who have been doing more qualitative research, and computational social science scholars, who work with big data. 
 
 Based on numerous discussions with researchers in the course of the establishment of the Social Media Observatory as part of the [*Research Institute for Social Cohesion*](https://www.hans-bredow-institut.de/en/news/hans-bredow-institut-will-contribute-to-the-institut-fuer-gesellschaftlichen-zusammenhalt) and a [*review of existing Twitter mining tools*](https://github.com/Leibniz-HBI/Social-Media-Observatory/wiki/Twitter-Tools), it was determined that the main impediment to integrate social media data into qualitative scholarly research is the unavailability of suitable tools for performing common data mining tasks and intuitive data visualization methods that do not require any programming knowledge.
 
 Based on these considerations, a simple Shiny app was developed to bridge the growing gap between qualitative and computational social scientists by allowing non-tech-savvy users to mine and analyze Twitter data with the simple click of a button. In particular, the goal of the app is to assist researchers in exploratory data analysis by facilitating the collection, initial analysis and interpretation of small Twitter data sets. A running version of the app is available at: https://jason-young.shinyapps.io/twitter-analysis. In addition, the complete source code for the app can be found on [*Github*](https://github.com/Leibniz-HBI/SMO-TMAS) with a MIT developer license. 
 
-The subsequent sections of this tutorial describes the creation of this app, following the four basic steps of app development for dynamic data visualization according to Ellis [see @ellis_thinking_2015]:
+The subsequent sections of this tutorial describes the creation of this app, following the four basic steps of app development for dynamic data visualization according to Ellis and Merdian ([2015](https://www.frontiersin.org/article/10.3389/fpsyg.2015.01782)):
 
 1) Data preparation and processing
 2) Data analysis and visualization
@@ -345,11 +345,11 @@ To enable easy and customized data access the app has to be connected to Twitter
 * [*streamR*](https://github.com/pablobarbera/streamR): A package designed by Pablo Barbera to connect to Twitter's stream API. The package is deprecated as it was last revised in 2018.
 * [*RTwitterAPI*](https://github.com/joyofdata/RTwitterAPI): A package designed by Raffael Vogler to connect to Twitter's REST API. The package is deprecated as it was not updated since 2014.
 
-After reviewing all packages, it was decided to harvest tweets with `rtweet` [see @kearney_rtweet:_2019] as it is the only regularly updated package, which allows to connect both to Twitter’s REST and stream APIs. In order to seamlessly embed `rtweet into the app, functions have to be programmed that automatically enable the Twitter authentication and API query. The code development of these functions is shown in the next sections.
+After reviewing all packages, it was decided to harvest tweets with `rtweet` (see [Kearney 2019](https://cran.r-project.org/package=rtweet)) as it is the only regularly updated package, which allows to connect both to Twitter’s REST and stream APIs. In order to seamlessly embed `rtweet into the app, functions have to be programmed that automatically enable the Twitter authentication and API query. The code development of these functions is shown in the next sections.
 
 ### Enabling Twitter authentication 
 
-To enable automatic Twitter authentication and ensure connection stability an official app was created and registered with Twitter [see @twitter_twitter_2019]. The approved app can then access Twitter’s API with a token based authentication method called Open Authentication [see @twitter_public_policy_new_2017] and the following code was created to automatically enable the handshake between the app and Twitter:
+To enable automatic Twitter authentication and ensure connection stability an official app was created and registered with [Twitter](https://developer.twitter.com/en/docs/basics/getting-started). The approved app can then access Twitter’s API with a token based authentication method called [Open Authentication](https://blog.twitter.com/en_us/topics/company/2017/Update-Russian-Interference-in-2016--Election-Bots-and-Misinformation.html) and the following code was created to automatically enable the handshake between the app and Twitter:
 ```{r eval=FALSE, include=TRUE}
 # Installing package and loading library
 if(!require('rtweet')) install.packages('rtweet')
