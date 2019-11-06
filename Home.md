@@ -462,8 +462,8 @@ Building on these examples and the respective requirements, the following method
 * A histogram depicting the distributions of the retweet count and favorited count metrics;
 * A word cloud depicting the 100 most used terms in the scraped Tweets;
 * A word frequency table showing the terms and their frequencies in more detail;
-* A networks depicting the co-occurrences of the 50 most frequently mentioned users in the text of the scraped Tweets;
-* A networks depicting the co-occurrences of the 50 most frequently used hashtags in the text of the scraped Tweets;
+* A network depicting the co-occurrences of the 50 most frequently mentioned users in the text of the scraped Tweets; and
+* A network depicting the co-occurrences of the 50 most frequently used hashtags in the text of the scraped Tweets.
 
 After establishing the most suitable methods od data analysis, the respective code is developed below.
 
@@ -493,7 +493,7 @@ A tweet is formed of attributes written in JSON (JavaScript Object Notation) str
 Note: All of the information is provided at the time of capturing the tweet.
 
 The `pull_tweets`, `pull_topics` ans `pull_stream` functions programmed in the Data Preparation and Processing Section [(see Section 4.1.2](#collecting-tweets-of-specific-twitter-handles), 
-[Section 4.1.3](#collecting-tweets-containing-specific-keywords-ashtags), and [Section 4.1.4)](#collecting-live-tweets), return a list of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package `dplyr` and the tweet creation date converted to show week days, hours and months separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. With the `DT package the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
+[Section 4.1.3](#collecting-tweets-containing-specific-keywords-ashtags), and [Section 4.1.4)](#collecting-live-tweets), return lists of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package `dplyr` and the tweet creation date converted to show week days, hours and months separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. With the `DT` package the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
 ```{r eval=FALSE, include=TRUE}
 # Selecting useful rows
 temp_tweets %>% 
@@ -533,7 +533,7 @@ output$download <- downloadHandler(filename = function() {paste(input$handle, Sy
       
 ### Creating a bar chart depicting the days of the week that the tweets were created
 
-To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into week days using the dplyr package as shown in the pull_tweets and pull_topics functions [in Section 4.1.2 and Section 4.1.3 above)](#setting-up-a-function-to-harvest-tweets-of-specific-twitter-handles-and-arranging-the-results-into-a-data-frame). Afterwards the data is rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
+To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into week days using the `dplyr` package as shown in the `pull_tweets` and `pull_topics` functions [in Section 4.1.2 and Section 4.1.3](#setting-up-a-function-to-harvest-tweets-of-specific-twitter-handles-and-arranging-the-results-into-a-data-frame). Afterwards the data is rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
 ```{r eval=FALSE, include=TRUE}
 if(!require('plotly')) install.packages('plotly')
 library('plotly')                       #interactive plots
@@ -961,7 +961,7 @@ shinyApp(ui = ui, server = server)
 
 ### Network Analysis tab
 
-The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above in [(Section 4.2.8](#setting-up-a-function-to-create-a-network-of-usernames) and [Section 4.2.9)](#setting-up-a-function-to-create-a-network-of-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
+The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above in [(Section 4.2.8](#setting-up-a-function-to-create-a-network-of-usernames) and [Section 4.2.9)](#setting-up-a-function-to-create-a-network-of-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
 ```{r eval=FALSE, include=TRUE}
 ####  1) UI Component
 ui <- fluidPage(
