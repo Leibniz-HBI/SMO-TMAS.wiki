@@ -189,7 +189,7 @@ shinyApp(ui = ui, server = server)
 ```
 
 ### Adding Outputs to the UI Component
-Outputs are reactive objects that the user see as a result of their inputs such as:
+Outputs are reactive objects that the users see as a result of their inputs such as:
 
 * Tables: `tableOutput()`, `dataTableOutput()`
 * raw HTML: `htmlOutput()`
@@ -246,7 +246,7 @@ The following `render()` functions are available:
 * Shiny UI elements such as Shiny tag objects or HTML: `renderUI()`
 * Code blocks of printed output: `renderPrint()`
 
-Each output entry in the UI component should contain the output of one of the above render functions and each render function takes a single argument: an R expression surrounded by braces `{}` as shown the following code chunk. The expression will be re-run every time a user changes the value of a widget in order to update the output object ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson4/)).
+Each output entry in the UI component should contain the output of one of the above render functions and each render function takes a single argument: an R expression surrounded by braces `{}` as shown in the following code chunk. The expression will be re-run every time a user changes the value of a widget in order to update the output object ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson4/)).
 ```{r eval=FALSE, include=TRUE}
 server <- function(input, output) {
 output$hist <- renderPlot({  })
@@ -258,7 +258,7 @@ output$hist <- renderPlot({  })
 
 3) Saving input objects to `input$`:
 
-To create an interactive Shiny app, the values of input objects have to be connected to output objects. The current values of input objects are saved under the inputId specified in the UI component. To customize outputs based in these current input values, the have to be saved in the server function as `input$inputId`. Shiny will then automatically make an object reactive if the object uses an input value. Shiny tracks which outputs depend on which widgets. When a user changes a widget, Shiny will rebuild all of the outputs that depend on the widget, using the new value of the widget as it goes. As a result, the rebuilt objects will be completely up-to-date.
+To create an interactive Shiny app, the values of input objects have to be connected to output objects. The current values of input objects are saved under the inputId specified in the UI component. To customize outputs based on these current input values, they have to be saved in the server function as `input$inputId`. Shiny will then automatically make an object reactive if the object uses an input value. Shiny tracks which outputs depend on which widgets. When a user changes a widget, Shiny will rebuild all of the outputs that depend on the widget, using the new value of the widget as it goes. As a result, the rebuilt objects will be completely up-to-date [see @r_shiny_r_2017].
 
 For example, the code junk below creates a basic Shiny app with a reactive histogram output by calling the value of a slider input function called num:
 ```{r eval=FALSE, include=TRUE}
