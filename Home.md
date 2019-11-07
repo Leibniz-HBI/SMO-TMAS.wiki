@@ -692,9 +692,9 @@ word_frequency(temp_tweets)
 top_users(temp_tweets)
 ```
 
-## UI and Server Set-up
+## Development and testing 
 
-After setting up all of the required functions, they can be embedded into the Shiny app. This is done by customizing the UI and Server Component as described in the above tutorial [(see Section 3.2](#user-interface-ui-component) and [Section 3.3 above)](#server-component). A series of apps was developed in this process, which progressed in complexity. The first examples made a simple transition from the raw R functions coded above to embedded visualization in Shiny. Afterwards, the set-up of the app was made more sophisticated by adding more advanced customization features using additional GUI Server functions.
+After setting up all of the required functions, they can be embedded into the Shiny app. This is done by customizing the UI and Server Component as described in the above tutorial [(see Section 3.2](#user-interface-ui-component) and [Section 3.3 above)](#server-component). A series of apps was developed in this process, which progressed in complexity. The first examples made a simple transition from the raw R functions coded above to embedded visualization in Shiny. Afterwards, the set-up of the app was made more sophisticated by testing and adding more advanced customization features using additional GUI Server functions.
 
 ### Basic layout of the app
 
