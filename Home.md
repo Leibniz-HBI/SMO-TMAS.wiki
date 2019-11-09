@@ -307,7 +307,7 @@ runUrl( "<specific weblink>")
 ```{r eval=FALSE, include=TRUE}
 runGitHub( "<specific repository name>", "<specific user name>")
 ```
-* `runGist()`: Will download and launch a Shiny app in R straight from [*GitHub Gist*](https://gist.github.com). Gist is a service offered by Github that allows to share files online, in anonymous way. To  share an app via Gist the app.R file has to be uploaded to the gist web page which will then provide an anonymous URL to share the app, wich can be launch with the following code:
+* `runGist()`: Will download and launch a Shiny app in R straight from [*GitHub Gist*](https://gist.github.com). Gist is a service offered by GitHub that allows to share files online, in anonymous way. To  share an app via Gist the app.R file has to be uploaded to the gist web page which will then provide an anonymous URL to share the app, wich can be launch with the following code:
 ```{r eval=FALSE, include=TRUE}
 runGist("<specific gist number>") 
 #"<specific gist number>" is the number that appears at the end of Gist’s web address.
@@ -317,7 +317,7 @@ runGist("<specific gist number>")
 Shiny apps can also be shared as web pages by hosting them at an own URL. This is one of the great advantages of using Shiny and definitely the most user friendly way of sharing apps. Users can simply interact with the app through a web browser without having to use R at all. R Studio offers two easy ways to host Shiny apps as web pages:
 
 * [*Shiny Server*](https://github.com/rstudio/shiny-server/blob/master/README.md): Shiny Server is a server program that builds a web server designed to host Shiny apps. Shiny Server is a free, open source programm available from the R Studio GitHub repository. At the time that this tutorial was written, Shiny Server was only explicitly supported for Linux servers (Ubuntu 14.04 and CentOS/RHEL 6 (64 bit) or greater).
-* [*shinyapps.io*](www.shinyapps.io): Shinyappsapps.io is a dedicated server for Shiny apps hosted by R Studio. This is the easiest way to turn a Shiny app into a web page while still giving developpers complete control over their apps. The free tier includes 5 apps and 25 active hours per month. Paid subsciption plans for more apps and more active hours range from 9-299 Dollars a month. With an active [*shinyapps.io*](www.shinyapps.io) account, apps can be deployed directly from an active R session by clicking on the blue publish button in the top right corner of the interface.
+* [*shinyapps.io*](www.shinyapps.io): Shinyapps.io is a dedicated server for Shiny apps hosted by RStudio. This is the easiest way to turn a Shiny app into a web page while still giving developpers complete control over their apps. The free tier includes 5 apps and 25 active hours per month. Paid subsciption plans for more apps and more active hours range from 9-299 Dollars a month. With an active [*shinyapps.io*](www.shinyapps.io) account, apps can be deployed directly from an active R session by clicking on the blue publish button in the top right corner of the interface.
 
 After establishing the Shiny app basics, the remainder of this tutorial is dedicated to a practical application by creating a Shiny app to scrape and analyze Twitter data.
 
