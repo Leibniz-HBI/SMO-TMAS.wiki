@@ -961,9 +961,6 @@ shinyApp(ui = ui, server = server)
 ### Network Analysis Tab
 
 The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above [(see Creating a Network of Usernames and Hashtags)](#creating-a-network-of-usernames-and-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
-
-}
-### 3) shinyApp component
 ```{r eval=FALSE, include=TRUE}
 ####  1) UI component
 ui <- fluidPage(
@@ -996,8 +993,6 @@ ui <- fluidPage(
      p(em("Edges in the above semantic networks show co-occurrences of the 50 most 
            frequently mentioned users and hashtags"), align = 'center', 
         style='font-size:10pt')))))))
-
-
 
 ### 2) Server component
 server <- function(input, output, ...){
