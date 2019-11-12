@@ -360,9 +360,9 @@ To enable automatic Twitter authentication and ensure connection stability an of
 if(!require('rtweet')) install.packages('rtweet')
 library('rtweet')
 
-# Twitter authentication
+# Twitter authentication <- Insert app keys into the PLACEHOLDERS
 token <- create_token(
-  app = "PLACEHOLDER",
+  app = "PLACEHOLDER", 
   consumer_key = 'PLACEHOLDER',
   consumer_secret = 'PLACEHOLDER',
   access_token = 'PLACEHOLDER',
@@ -501,7 +501,7 @@ library('dplyr') #Data wrangling
 if(!require('lubridate')) install.packages('lubridate')
 library('lubridate') #Changing date format
 # Selecting useful rows
-temp_tweets %>% 
+temp_tweets <- temp_tweets%>% 
     dplyr::select(screen_name, description, text, created_at, retweet_count,             
                   favorite_count, source, hashtags, urls_expanded_url, media_type, 
                   mentions_screen_name, followers_count, friends_count, statuses_count, 
@@ -595,14 +595,13 @@ tweet_source <- function(temp_tweets){
 Next, a function that creates a histogram depicting the distributions of the retweet and favorited count metrics was set-up. This was done by creating an overlay of histograms containing the number of retweets and favorites respectively. This histogram overlay was then plotted using plotly's `plot_ly` function call as shown in the following code lines:
 ```{r eval=FALSE, include=TRUE}
 distributions <- function(temp_tweets){
-  plot <- plot_ly(data = temp_tweets,         
-             alpha = 0.6) %>% # plotting both RT and Fav distribution
-    add_histogram(x = ~retweetCount, name = "Retweet") %>%
-    add_histogram(x = ~favoriteCount, name = "Favorited") %>%
+  plot <- plot_ly(data = temp_tweets,         # plotting both RT and Fav distribution
+                  alpha = 0.6) %>%
+    add_histogram(x = ~retweet_count, name = "Retweet") %>%
+    add_histogram(x = ~favorite_count, name = "Favorited") %>%
     layout(barmode = "overlay",
            xaxis = list(title = " "),
            title = "Distributions of Retweet and Favorited Counts")
-  
   return(plot)
 }
 ```
