@@ -709,7 +709,8 @@ The sidebar includes text input boxes `textInput(…)` to enter Twitter handles 
 
 The code below shows this basic layout of the app consisting of a sidebar with text input boxes, slider inputs and action buttons to enter search queries and separate tabs for the data analysis charts and tables:
 ```{r eval=FALSE, include=TRUE}
-####  1) UI component  
+```{r eval=FALSE, include=TRUE}
+####  1) UI component
 ui <- fluidPage(
   # Empty App Title
   titlePanel(""),
@@ -735,6 +736,8 @@ ui <- fluidPage(
       # slider input
       sliderInput(inputId = "topic_num", label = "Number of Tweets",
                   min = 0, max = 18000, value = 9000, width = 200),
+      
+      
       # action button to scrape hashtags
       actionButton(inputId = "click2", width = 175, 
                    label = ("Collect tweets from"), br("the past 6-9 days"), 
@@ -742,10 +745,10 @@ ui <- fluidPage(
       h3("Stream Tweets", align = "center"),
       # text input for keywords / hashtags for stream API (live tweets)
       textInput(inputId = "stream_topic", label = "Enter a Keyword",
-                width = 300, value = "NBA"),
+                width = 200, value = "NBA"),
       # slider input
       sliderInput(inputId = "stream_time", label = "Number of Seconds",
-                  min = 0, max = 40, value = 20),
+                  min = 0, max = 40, value = 20, width = 200),
       # action button to scrape live tweets
       actionButton(inputId = "click3", width = 175, 
                    label = ("Collect live tweets"),
