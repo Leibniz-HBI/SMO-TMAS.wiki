@@ -900,6 +900,7 @@ shinyApp(ui = ui, server = server)
 ### Text Analysis Tab
 
 The Text Analysis tab shows the word cloud and word frequency table, that were set up in [(Section 4.2.6](#creating-a-word-cloud) and [Section 4.2.7)](#creating-a-word-frequency-table). To allow for a visually appealing tab layout the ´fluidPage(column(1-12,…))´ function was used, were the position of the output elements can be indicated in a 12-wide grid system. This allowed to place the word cloud with respective explanations above of the word frequency table. In addition, the interactive table output function `DT::dataTableOutput(outputId = "…")` from the `DT` package was used to create an interactive word frequency table as shown in the code below:  
+```{r eval=FALSE, include=TRUE}
 ####  1) UI component
 ui <- fluidPage(
   # Empty app title
