@@ -523,35 +523,23 @@ With the `DT` package [see @xie_dt:_2019] the extracted list was then be convert
 if(!require('DT')) install.packages('DT')
 library('DT') #creating interactive tables that can display on HTML pages
 # Rendering data table with DT to create an output in the UI component
-interactive_table <-  DT::renderDataTable({  
-      m2 <- m[d$selection(),]
-      dt <- DT::datatable(m)
-      if (NROW(m2) == 0) {
-        dt
-      } else {
-        DT::formatStyle(dt, "rowname", target = "row",
-                        color = DT::styleEqual(m2$rowname, rep("white", length(m2$rowname))),
-                        backgroundColor = DT::styleEqual(m2$rowname, rep("blue", length(m2$rowname))))
-      }
-    })
-    #Download table as .csv and creating a function to use input twitter handle and system date as file name
-download <- downloadHandler(filename = function() {paste(input$twitter_topic, Sys.Date(), '.csv', sep="_")},
-                                       content = function(file){
-                                         save_as_csv(temp_tweets(), file)
-                                       })
+interactive_table <-  DT::renderDataTable({temp_tweets})
+# Creating download button in the UI component and setting-up function to save collected
+  # data as .csv with specified Twitter handle and system date as file name
+download <- downloadHandler(filename = function() {paste(input$twitter_topic, Sys.Date(),
+                                             '.csv', sep="_")},content = function(file){
+                                              save_as_csv(temp_tweets(), file)})
 ```  
 
 The following code creates a basic Shiny app consisting only of the interactive table and download button to test wether the functions were set-up correctly:
 ```{r eval=FALSE, include=TRUE}
+if(!require('DT')) install.packages('DT')
+library('DT') #creating interactive tables that can display on HTML pages
 # Creating interactive table of Tweets and download button
- ui = fluidPage(fluidRow(column(12,  DT::dataTableOutput(outputId = "table")
-          downloadButton("download", "Download Tweets"))))
+ ui = fluidPage(fluidRow(DT::dataTableOutput(outputId = "table"), 
+                         downloadButton("download", "Download Tweets")))
     server = function(input, output) {
-          m <- temp_tweets %>% 
-      tibble::rownames_to_column()
-    d <- SharedData$new(m, ~rowname)
     output$table <- interactive_table
-    output$download <- download
     }
     shinyApp(ui = ui, server = server)
 ```    
