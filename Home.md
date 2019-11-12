@@ -441,7 +441,7 @@ Based on discussions with possible app users as well as practicability considera
 * Interactivity: Users should be able to toggle and customize the charts easily.
 * Responsiveness and fast performance: Charts should run smoothly across all devices when users pull fresh Twitter data.
 * Drill-down charts and tables: It should be possible for users to break down aggregated data into more detail by searching and sub-setting.
-* Synchronization:  Multiple charts have to be synchronized when users pull new Twitter.
+* Synchronization:  Multiple charts have to be synchronized when users pull new tweets.
 * Exporting: Built-in exporting of the gathered data and the visualization charts adds an extra advantage as end-users often need to share the results of their analysis. This export should be integrated seamlessly so that there is no need to install any third-party plugins and the data should be exportable into a standardized formats.
 
 In addition to Shiny and the standard R operations, the following R-packages were identified, which provide the necessary utilities to fulfill these requirements:
