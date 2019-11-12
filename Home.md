@@ -608,14 +608,14 @@ distributions <- function(temp_tweets){
 
 ### Creating a Word Cloud
 
-As shown in the code below, a word cloud was set-up using the quantitative text analysis package [`quanteda`](https://quanteda.io). For this, the tweet text was extracted and converted into an ASCII-character corpus. Transforming the tweet text to non-ASCII characters ensures that emoticons and other foreign or unknown characters are removed, which would not be represented properly in the word cloud. Next, the corpus was transformed into a dfm object and the text was then cleaned by removing German, English, French and Italian stop words and words with low information value (symbols, numbers, punctuation etc.) as well as by word stemming. Finally, the `textplot_wordcloud` function is used to plot the dfm as a word cloud, where the feature labels are plotted with their sizes proportional to their numerical values in the dfm. Based on multiple trials the size of the smallest word `min_size` and the size of the largest word `max_size` were adjusted accordingly so that all of 100 words fitted in the app's text plot box. In addition, the [`RColorBrewer package](https://CRAN.R-project.org/package=RColorBrewer) was used to get a more color the words according to their frequency in the text.
+As shown in the code below, a word cloud was set-up using the quantitative text analysis package [`quanteda`](https://quanteda.io). For this, the tweet text was extracted and converted into an ASCII-character corpus. Transforming the tweet text to non-ASCII characters ensures that emoticons and other foreign or unknown characters are removed, which would not be represented properly in the word cloud. Next, the corpus was transformed into a document-feature matrix [DFM] object and the text was then cleaned by removing German, English, French and Italian stop words and words with low information value (symbols, numbers, punctuation etc.) as well as by word stemming. Finally, the `textplot_wordcloud` function was used to plot the DFM as a word cloud, where the feature labels are plotted with their sizes proportional to their numerical values in the dfm. Based on multiple trials the size of the smallest word `min_size` and the size of the largest word `max_size` were adjusted accordingly so that all of 100 words fitted in the app's text plot box. In addition, the [`RColorBrewer package](https://CRAN.R-project.org/package=RColorBrewer) was used to color the words according to their frequency in the text.
 ```{r eval=FALSE, include=TRUE}
 if(!require('quanteda')) install.packages('quanteda')
-library('quanteda') #text analysis
+library('quanteda') # text analysis
 if(!require('stopwords')) install.packages('stopwords')
-library('stopwords') #multilingual stop word lists
+library('stopwords') # multilingual stop word lists
 if(!require('RColorBrewer')) install.packages('RColorBrewer')
-library('RColorBrewer') #color palettes used for word cloud
+library('RColorBrewer') # color palettes used for word cloud
 tweets_cloud <- function(temp_tweets){
   PostsCorpus <- iconv(temp_tweets,to = "ASCII",sub = "") 
   # Transforming text to remove non-ASCII characters (emoticons, foreign characters etc.)
@@ -631,9 +631,9 @@ tweets_cloud <- function(temp_tweets){
 }
 ```
 
-### Creating a word frequency table
+### Creating a Word Frequency Table
 
-To allow for more detailed insights a word frequency table was set up using quanteda's `textstat_frequency` function, which returns a data frame of features and their term and document frequencies. As shown in the code lines below, the text was cleaned by removing all non-ASCII characters, German, English, French and Italian stopwords and words with low information value:
+To allow for more detailed insights, a word frequency table was set up using quanteda's `textstat_frequency` function, which returns a data frame of features and their term and document frequencies. As shown in the code lines below, the text was again cleaned by removing all non-ASCII characters, German, English, French and Italian stop words and words with low information value:
 ```{r eval=FALSE, include=TRUE}
 word_frequency <- function(temp_tweets){
   PostsCorpus <- iconv(temp_tweets,to = "ASCII",sub = "") # Removing non-ASCII characters
@@ -648,9 +648,9 @@ word_frequency <- function(temp_tweets){
 }
 ```
 
-### Creating a network of usernames and hashtags
+### Creating a Network of Usernames and Hashtags
 
-Lastly, network functions were created using quanteda’s `fcm()` and `textplot_network()` operations, to perform a visual analysis of the collected tweets in terms of [co-occurrences of usernames and hashtags](https://quanteda.io/articles/pkgdown/examples/twitter.html#construct-feature-occurrence-matrix-of-hashtags). The code starts with the construction of a corpus and document-feature matrix [DFM], before extracting the 50 most frequently mentioned users and hashtags.  Afterwards, a feature-occurrence matrix [FCM] is created in order to visualize the networks as shown below:
+Lastly, network functions were created using quanteda’s `fcm()` and `textplot_network()` operations, to perform a visual analysis of the collected tweets in terms of [co-occurrences of usernames and hashtags](https://quanteda.io/articles/pkgdown/examples/twitter.html#construct-feature-occurrence-matrix-of-hashtags). The code starts with the construction of a corpus and DFM, before extracting the 50 most frequently mentioned users and hashtags.  Afterwards, a feature-occurrence matrix [FCM] is created in order to visualize the networks as shown below:
 ```{r eval=FALSE, include=TRUE}
 ### Creating a network of usernames
 top_users <- function(temp_tweets){
@@ -688,19 +688,19 @@ word_frequency(temp_tweets)
 top_users(temp_tweets)
 ```
 
-## Development and testing 
+## Development and Testing 
 
-After setting up all of the required functions, they can be embedded into the Shiny app. This is done by customizing the UI and Server Component as described in the above tutorial [(see Section 3.2](#user-interface-ui-component) and [Section 3.3 above)](#server-component). A series of apps was developed in this process, which progressed in complexity. The first examples made a simple transition from the raw R functions coded above to embedded visualization in Shiny. Afterwards, the set-up of the app was made more sophisticated by testing and adding more advanced customization features using additional GUI Server functions.
+After setting up all of the required functions, they can be embedded into the Shiny app. This is done by customizing the UI and Server component as described in the above tutorial [(see Section 3.2](#user-interface-ui-component) and [Section 3.3)](#server-component). A series of apps was developed in this process, which progressed in complexity. The first examples made a simple transition from the raw R functions coded above to embedded visualization in Shiny. Afterwards, the set-up of the app was made more sophisticated by testing and adding more advanced customization features to the UI and Server components.
 
-### Basic layout of the app
+### Basic Layout of the App
 
-Specifically, the GUI and Server set-up process started with a sidebar layout `sidebarLayout(…)` and separate tabs using the function `mainPanel(tabsetPanel(…))` for the visualization of the charts and tables from data analysis and visualization functions coded above [(See Section 4.2)](#data-analysis-and-visualization). 
+Specifically, the UI and Server set-up process started with a sidebar layout `sidebarLayout(…)` and separate tabs using the function `mainPanel(tabsetPanel(…))` for the visualization of the charts and tables from data analysis and visualization functions coded above [(See Section 4.2)](#data-analysis-and-visualization). 
 
-The sidebar includes text input boxes `textInput(…)` to enter Twitter handles or keywords and instructions by using the `helpText()` function as well as slider inputs `sliderInput(…)` to indicate the number of tweets or seconds. Lastly, action buttons were included with the function `actionButton()` in the sidebar to initiate the scraping process. The inputId "twitter_handle", "twitter_topic" and "stream_topic"  were assigned to the text box inputs respectively, so that they feed right in to the Twitter data harvesting functions coded above [(see Section 4.1)](#data-preparation-and-processing). Additional HTML tags `HTML(…)` as well as further layout options were added with proceeding complexity to make the app more visually appealing for the users. The first tab was set-up as home page giving background information about the app and how to use it. The four following tabs were set up as panels for the reactive visualization charts and table outputs. 
+The sidebar includes text input boxes `textInput(…)` to enter Twitter handles or keywords and instructions by using the `helpText()` function as well as slider inputs `sliderInput(…)` to indicate the number of tweets or seconds. Lastly, action buttons were included with the function `actionButton()` in the sidebar to initiate the data scraping process. The inputId "twitter_handle", "twitter_topic" and "stream_topic"  were assigned to the text box inputs respectively, so that they feed right in to the Twitter data harvesting functions coded above [(see Section 4.1)](#data-preparation-and-processing). Additional HTML tags `HTML(…)` as well as further layout options were added with proceeding complexity to make the app more visually appealing for the users. The first tab was set-up as homepage giving background information about the app and how to use it. The four following tabs were set up as panels for the reactive visualization charts and table outputs. 
 
 The code below shows this basic layout of the app consisting of a sidebar with text input boxes, slider inputs and action buttons to enter search queries and separate tabs for the data analysis charts and tables:
 ```{r eval=FALSE, include=TRUE}
-####  1) UI Component ####  
+####  1) UI component  
 ui <- fluidPage(
   # Empty App Title
   titlePanel(""),
@@ -757,14 +757,14 @@ ui <- fluidPage(
    tabPanel("Tweets"), tabPanel("Statistics"), tabPanel("Text Analysis"), 
    tabPanel("Network Analysis")
    ))))
-### 2) Server Component 
+### 2) Server component 
 server <- function(input, output) {}
 
 ### 3) shinyApp component
 shinyApp(ui = ui, server = server)
 ```   
   
-### Tweets tab
+### Tweets Tab
 
 The Tweets tab was set up to include an interactive table of the scraped Tweets using the output function `DT::dataTableOutput(outputId = "…")` from the DT package and a download button `downloadHandler(…)` to facilitate the export of the scraped Twitter data. As shown in the code chunk below, the click of action bottom was defined as trigger:
 ```{r eval=FALSE, include=TRUE}
@@ -831,7 +831,7 @@ server <- function(input, output, ...){
 shinyApp(ui = ui, server = server)
 ```   
 
-### Statistics tab
+### Statistics Tab
 
 The Statistics tab was set-up to show the interactive charts visualizations of the tweet meta data as defined in the above section on Data analysis and Visualization [(see Section 4.2)](#data-analysis-and-visualization). The `box(plotlyOutput(outputId = "…"))` function from the `plotly` package was used for this to ensure interactivity of the charts. This functions allows users to download the charts as .png, to zoom into the charts, to reset the axes and to get and compare data when hovering over the plots. The following code chunk shows the UI and Server set-up of the Statistics tab:
 ```{r eval=FALSE, include=TRUE}
@@ -894,7 +894,7 @@ server <- function(input, output, ...){
 shinyApp(ui = ui, server = server)
 ```
 
-### Text Analysis tab
+### Text Analysis Tab
 
 The Text Analysis tab shows the word cloud and word frequency table, that were set up in [(Section 4.2.6](#setting-up-a-function-to-create-a-word-cloud) and [Section 4.2.7)](#setting-up-a-function-to-create-a-word-frequency-table). To allow for a visually appealing tab layout the ´fluidPage(column(1-12,…))´ function was used, were the position of the output elements can be indicated in a 12-wide grid system. This allowed to place the word cloud with respective explanations above of the word frequency table. In addition, the interactive table output function `DT::dataTableOutput(outputId = "…")` from the `DT` package was used to create an interactive word frequency table as shown in the code below:  
 ```{r eval=FALSE, include=TRUE}
@@ -951,11 +951,11 @@ server <- function(input, output, ...){
     output$x2 <- DT::renderDataTable({
       word_frequency(temp_tweets())})         # Interactive plotly table output
     })}
-### 3) shinyApp component
+### 3) shinyApp Component
 shinyApp(ui = ui, server = server)
 ```
 
-### Network Analysis tab
+### Network Analysis Tab
 
 The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above in [(Section 4.2.8](#setting-up-a-function-to-create-a-network-of-usernames) and [Section 4.2.9)](#setting-up-a-function-to-create-a-network-of-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
 ```{r eval=FALSE, include=TRUE}
@@ -1011,11 +1011,11 @@ server <- function(input, output, ...){
       })
     })  
 }
-### 3) shinyApp component ###
+### 3) shinyApp component
 shinyApp(ui = ui, server = server)
 ```
 
-## Deploying the app
+## Deploying the App
 
 A free account was registered at [*shinyapps.io*](www.shinyapps.io) to deploy the app via R Studio's dedicated Shiny apps server. As already mentioned in the Shiny app tutorial above [(Section 3.4.2)](#sharing-shiny-apps-as-web-pages), the free tier limits the app to 25 active hours per month. With an activated and configured account, the app can be uploaded to [*shinyapps.io*](www.shinyapps.io) directly from the R session by simply clicking on the blue publish button in the top right corner of the interface. After registering a free account, rsconnect was installed and configured in the local R session with the following command lines:
 ```{r eval=FALSE, include=TRUE}
