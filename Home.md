@@ -21,7 +21,7 @@ To start off, the tutorial will give some background on Shiny apps and their app
 ## What is Shiny
 Shiny is a complementary package for R, which allows to convert R-scripts into user-friendly, interactive web apps. It was developed by Winston Chang, Joe Cheng, J. J Allaire, Yihui Xie and Jonathan McPherson and is available for free on [*GitHub*](https://github.com/rstudio/shiny) and on the Comprehensive R Archive Network [[*CRAN*](www.CRAN.R-project.org/package=shiny)], the official packages repository for R. Shiny allows to build apps straight from R without having to use any other web programming languages. In other words, no HTML/CSS/JavaScript or other web development knowledge is required to develop a Shiny app. These apps can be maintained by a local computer or by a web server running R. Hosting apps on a web server is particularly useful, as users can easily interact with the app through a browser.
 
-## How can Shiny be used
+## How can Shiny be Used
 Shiny is a basic but very flexible way of making data available and it can be used in a variety of settings. Both simple and easy to develop apps as well as complex interactive apps with customized CSS and JavaScript elements can be developed with Shiny. An overview of existing Shiny apps can be found in the official [*Shiny Showcase*](https://shiny.rstudio.com/gallery/) on the Shiny web site. In addition, there is a vibrant community of Shiny app developers who share their code and knowledge on [*GitHub*](https://github.com/), [*Stack Overflow*](https://stackoverflow.com) or other web sites.
 
 Shiny has been used successfully to facilitate learning and teaching in various academic disciplines such as [*Statistics*](https://www.tandfonline.com/doi/full/10.1080/10691898.2018.1436999), [*Economics*](https://www.hec.edu/en/knowledge/instants/how-hec-professors-enhance-their-research-and-courses-using-data-visualization-app) or Computational Social Sciences and Shiny apps are also a great way to teach R skills themselves. The [*learnr package*](https://rstudio.github.io/learnr/) for example facilitates the learning of the R programming language by using interactive Shiny apps as R tutorials. Shiny is also a valuable research tool, as it allows to easily share data within groups of scientists without having to export the data into other formats or programs. In addition, Shiny can be used for interactive presentation and replication of results in publications. 
@@ -38,7 +38,7 @@ In a nutshell, Shiny apps can be characterized as:
 * allowing to collect data from app-users.
 
 
-# How to build a basic Shiny app
+# How to Build a Basic Shiny App
 
 There is a large and active Shiny developer community and there are many useful teaching aids and tutorials to learn how to build Shiny apps for free such as [*Shiny Fundamentals with R*](https://www.datacamp.com/tracks/shiny-fundamentals-with-r) provided by DataCamp, [*Learn Shiny*](https://shiny.rstudio.com) available on the official Shiny web site or [*Building Shiny Apps*](http://deanattali.com/blog/building-shiny-apps-tutorial/) a by Dean Attali. R Studio also provides a handy [*cheatsheet*](https://rstudio.com/resources/cheatsheets/) on the RStudio web site to remember all the specific coding details. In addition, the Shiny package also has eleven built-in, self-contained Shiny apps as examples to demonstrate how Shiny works. The examples can be accessed with the following code:
 ```{r eval=FALSE, include=TRUE}
@@ -48,8 +48,9 @@ runExample()
 runExample("02_text")
 #Selecting desired example
 ```
+Note: The code chunks in this tutorial build on each other and should therefore be executed in preceding order to to ensure proper functionality.
 
-## Basic Structure of a Shiny app
+## Basic Structure of a Shiny App
 Even though elaborated Shiny apps can get very complex, each Shiny app fundamentally consists of the following three main components:
 
 1) User Interface [UI] component: Consisting of specific input and output functions written in R generating HTML code for the layout of the app;
@@ -68,7 +69,7 @@ shinyApp(ui = ui, server = server)
 # 3) shinyApp component
 ```
 
-## User Interface [UI] component
+## User Interface [UI] Component
 
 ### Customizing the Layout of the UI Component
 Shiny uses the function fluidPage to create a display that automatically adjusts to the dimensions of a user’s browser window. The UI of an app can be customized by placing the following elements in the fluidPage function ([R Shiny 2019](https://shiny.rstudio.com/tutorial/written-tutorial/lesson2/)):
@@ -83,17 +84,18 @@ More advanced layout options are shown in the [*Shiny Application Layout Guide*]
 After choosing a basic layout option, further content can be added to a Shiny app by placing Shiny’s HTML tag functions inside the above listed Panel functions. These HTML tag functions parallel common HTML5 tags. The full Shiny HTML tags glossary can be found in the `shiny::tags` object, which contains 110 HTML tags:
 ```{r eval=FALSE, include=TRUE}
 shiny::tags
-#Shows all 110 HTML tags available to customize the UI
+# Shows all 110 HTML tags available to customize the UI
 ```
 
 These HTML tags are added as arguments to the `fluidPage()` section in the UI component as shown in the following code block, which creates a customized multi-page layout app:
 ```{r eval=FALSE, include=TRUE}
 ui <- fluidPage(
-navbarPage('',                                            # No title on top of the page
+navbarPage('',                                             # No title on top of the page
   tabPanel('Home', strong('Developing a web-based Twitter Mining and Analysis Suite
-                          using R and Shiny)',            # Bold title 
-          p(''),                                          # Empty paragraph
-          p(em('Tutorial written by Jason Young')),       # Italics
+                          using R and Shiny'),             # Bold title 
+          p(''),                                           # Empty paragraph
+          p(em('Term paper written by Jason Young')),      # Italics
+          p(em('Supervisor: Dr. Cornelius Puschmann')), 
           p('This app was developed by Jason Young to show the UI layout options 
             of Shiny.', style='font-family:arial; font-size:10pt; color:red'), 
           p('The first tab', span('HTML tags',             # Playing with style options
@@ -121,6 +123,7 @@ navbarPage('',                                            # No title on top of t
 server <- function(input, output) {}
 shinyApp(ui = ui, server = server)
 ```
+
 ### Adding Inputs to the UI Component
 Inputs are reactive objects (so called widgets) that the user of the app can toggle such as buttons, checkboxes, sliders, drop down menus or inputs such as text, files, numbers, dates or passwords.
 
@@ -147,14 +150,15 @@ ui <- fluidPage(
 navbarPage('',
   tabPanel('Home', strong('Developing a web-based Twitter Mining and Analysis Suite
                           using R and Shiny'), p(''),
-      p(em('Tutorial written by Jason Young')), 
+      p(em('Term paper written by Jason Young')), 
+      p(em('Supervisor: Dr. Cornelius Puschmann')), 
       p('This app was developed by Jason Young to show the UI layout options of Shiny.',
              style='font-family:arial; font-si16pt; color:red'),
       p('The first tab', span('HTML tags',
         style ='color:blue'), 'shows useful Shiny HTML tags'), p('The second tab', 
         span('Links', style='color:blue'), 'inlcudes helpful links to build Shiny apps'), 
       p('The third tab', span('Widgets', style='color:blue'), 'shows useful widgets to  
-            build Shiny apps')),
+            build Shiny apps'), align = 'center'),
   tabPanel('HTML tags', h1('List of useful Shiny HTML tags'), 
      tags$ul(tags$li('A paragraph of text:', span('p', style='color:red')), 
      tags$li('A first level header:',  span('h1', style='color:red')),
@@ -234,7 +238,7 @@ To include outputs in a Shiny app, the output objects specified in the UI compon
 ```{r eval=FALSE, include=TRUE}
 server <- function(input, output) {
 output$hist <- ... }
-# using the outputId specified in the UI component
+# Using the outputId specified in the UI component
 ```
 
 2) Building objects to display with render 
@@ -256,9 +260,9 @@ Each output entry in the UI component should contain the output of one of the ab
 server <- function(input, output) {
 output$hist <- renderPlot({  })
 }
-#specify type of object to build
-#rendering hist as a plot in this case
-#hist has to be specified as output in the UI component
+# Specifying type of object to build
+# Rendering hist as a plot in this case
+# Hist has to be specified as output in the UI component
 ```
 
 3) Saving input objects to `input$`:
@@ -273,7 +277,8 @@ titlePanel('Developing a web-based Twitter Mining and Analysis Suite
                           using R and Shiny'),
 sidebarLayout( 
   sidebarPanel(
-    p(em('Tutorial written by Jason Young')), 
+    p(em('Term paper written by Jason Young')), 
+    p(em('Supervisor: Dr. Cornelius Puschmann')), 
     p('This app was developed by Jason Young to show how the server function assembles 
       inputs into outputs.', style='font-family:arial; font-size:16pt; color:red'), 
     p('The', span('slider input', style ='color:blue'), 'in the main panel on the right 
@@ -284,16 +289,16 @@ sidebarLayout(
                             value = 25, min = 1, max = 100), 
 plotOutput(outputId = 'hist')
 )))
-#1) UI component for a slider input and histogram output
+# 1) UI component for a slider input and histogram output
 server <- function(input, output) {
 output$hist <- renderPlot({
 hist(rnorm(input$num))
-#using the Id specified in the input function as input for the histogram 
-#rnorm = n random normal values, where n is a number set by the user with the slider
+# Using the Id specified in the input function as input for the histogram 
+# rnorm = n random normal values, where n is a number set by the user with the slider
   })}
-#2) Server instructions for a slider input and histogram output
+#2 ) Server component with instructions for a slider input and histogram output
 shinyApp(ui = ui, server = server)
-#3) shinyApp
+# 3) shinyApp component
 ```
 
 ## How to share a Shiny app
@@ -352,7 +357,7 @@ To enable easy and customized data access the app has to be connected to Twitter
 
 After reviewing all packages, it was decided to harvest tweets with `rtweet` (see [Kearney 2019](https://cran.r-project.org/package=rtweet)) as it is the only regularly updated package, which allows to connect both to Twitter’s REST and stream APIs. In order to seamlessly embed `rtweet into the app, functions have to be programmed that automatically enable the Twitter authentication and API query. The code development of these functions is shown in the next sections.
 
-### Enabling Twitter authentication 
+### Enabling Twitter Authentication 
 
 To enable automatic Twitter authentication and ensure connection stability an official app was created and registered with [Twitter](https://developer.twitter.com/en/docs/basics/getting-started). The approved app can then access Twitter’s API with a token-based authentication method called [Open Authentication](https://blog.twitter.com/en_us/topics/company/2017/Update-Russian-Interference-in-2016--Election-Bots-and-Misinformation.html) and the following code was created to automatically enable the handshake between the app and Twitter:
 ```{r eval=FALSE, include=TRUE}
@@ -369,19 +374,19 @@ token <- create_token(
   access_secret = 'PLACEHOLDER')
 ```
   
-### Collecting tweets of specific Twitter handles 
+### Collecting Tweets of Specific Twitter Handles 
 
-Next, a function that queries the GET statuses/user_timeline endpoint and creates a data frame containing the results was created in the code chunk below to enable users of the app to harvest tweets of specific twitter handles. Feedbacks were included for ease of use to prompt the app users when the tweet collection starts and finishes. The GET statuses/user_timeline endpoint accepts 1'500 requests per 15 minutes and returns up to 3'200 tweets per request. In addition, there is a limit of 100'000 requests per day to the [statuses/user_timeline endpoint](https://developer.twitter.com/en/docs/basics/rate-limits). Hence, to prevent too many rate limit violations the number per request was limited to one user and 3'200 tweets per request and the respective rate limitations were disclosed on the homepage of the app [(see 4.3 UI and Server Set-up below)](#ui-and-server-set-up). 
+Next, a function that queries the GET statuses/user_timeline endpoint and creates a data frame containing the results was created in the code chunk below to enable users of the app to harvest tweets of specific twitter handles. Feedbacks were included for ease of use to prompt the app users when the tweet collection starts and finishes. The GET statuses/user_timeline endpoint accepts 1'500 requests per 15 minutes and returns up to 3'200 tweets per request. In addition, there is a limit of 100'000 requests per day to the [statuses/user_timeline endpoint](https://developer.twitter.com/en/docs/basics/rate-limits). Hence, to prevent too many rate limit violations the number per request was limited to one user and 3'200 tweets per request and the respective rate limitations were disclosed on the homepage of the app [(see Development and Testing below)](#development-and-testing). 
 ```{r eval=FALSE, include=TRUE}
 pull_tweets <- function(twitter_handle, n){
   # withProgress(message = "Collecting tweets...", value = 0, { Prompting the user that 
   # tweet collection has started <- only works when Shiny app is running
   tweets <- get_timelines(twitter_handle,        # twitter_handle = text input by user                                          
                           n = n,             # n =  specified number of tweets by user
-                          excludeReplies = TRUE)                                     
+                          excludeReplies = TRUE)
                                          # Excluding replies (i.e. only source tweets)
-  # incProgress(message = "Finished collecting tweets!") Prompting the user that tweet 
-  # collection has finished <- only works when Shiny app is running
+  # incProgress(message = "Finished collecting tweets!")              # Prompting user
+  #showNotification("Data has been collected - Please change tab to see analysis!")
   return(tweets)
   #})            To include prompting messages <- only works when Shiny app is running
 }
@@ -389,7 +394,7 @@ pull_tweets <- function(twitter_handle, n){
 
 ### Collecting tweets containing specific keywords / hashtags
 
-In addition, a function that queries the GET search/tweets endpoint and creates a data frame containing the results was created in the code chunk below so that users of the app can harvest tweets containing specific key words and hashtags. The [search/tweets endpoint](https://developer.twitter.com/en/docs/basics/rate-limits) returns up to 18'000 tweets per request and accepts up to 450 requests per 15 minutes window. Hence, to prevent too many rate limit violations the number per request was limited to one key word and 18'000 tweets per request and the respective rate limitations were disclosed on the homepage of the app [(see 4.3 UI and Server Set-up below)](#ui-and-server-set-up).
+In addition, a function that queries the GET search/tweets endpoint and creates a data frame containing the results was created in the code chunk below so that users of the app can harvest tweets containing specific key words and hashtags. The [search/tweets endpoint](https://developer.twitter.com/en/docs/basics/rate-limits) returns up to 18'000 tweets per request and accepts up to 450 requests per 15 minutes window. Hence, to prevent too many rate limit violations the number per request was limited to one key word and 18'000 tweets per request and the respective rate limitations were disclosed on the homepage of the app [(see Development and Testing below)](#development-and-testing).
 ```{r eval=FALSE, include=TRUE}
 pull_topics <- function(twitter_topic, n){
   #withProgress(message = "Collecting tweets...", value = 0, {    # Prompting user
@@ -398,15 +403,16 @@ pull_topics <- function(twitter_topic, n){
                          include_rts = FALSE,               # Excluding retweets
                          retryOnRateLimit=120)                                       
                                         # wait and retry when rate limit reached
-  #incProgress(message = "Finished collecting tweets!")           # Prompting user
+  #incProgress(message = "Finished collecting tweets!")         # Prompting user
+  #showNotification("Data has been collected - Please change tab to see analysis!")
   return(tweets)
-  #})       # To include prompting messages <- only works when Shiny app is running
+  #})     # To include prompting messages <- only works when Shiny app is running
 }
 ```
 
-### Collecting live tweets
+### Collecting Live Tweets
 
-Lastly, a function that queries Twitter's STREAM API was set-up, to allow users to fetch live tweets. Again, prompting messages informing the users about the start and end of the data collection process were included as shown the code block below. Twitter rate limits cap the number of live tweet search results to [1% of the total volume of tweets at that moment](https://www.cambridge.org/core/elements/twitter-as-data/27B3DE20C22E12E162BFB173C5EB2592). In other words, as long as the filter query accounts for less than 1% of the total pool of data, every single tweet containing the matching keywords is received. This 1% sample includes up to 5 million tweets per day as Twitter is one of the largest social networks with more than [500 million tweets per day in Q3 2018](https://www.omnicoreagency.com/twitter-statistics/). To prevent rate limit violations and save computational resources, the number of seconds for collecting live tweets was limited to a maximum of 40 seconds and one key word per request and the respective limitations were disclosed on the homepage of the app [(see 4.3 UI and Server Set-up below)](#ui-and-server-set-up).
+Lastly, a function that queries Twitter's STREAM API was set-up, to allow users to fetch live tweets. Again, prompting messages informing the users about the start and end of the data collection process were included as shown the code block below. Twitter rate limits cap the number of live tweet search results to [1% of the total volume of tweets at that moment](https://www.cambridge.org/core/elements/twitter-as-data/27B3DE20C22E12E162BFB173C5EB2592). In other words, as long as the filter query accounts for less than 1% of the total pool of data, every single tweet containing the matching keywords is received. This 1% sample includes up to 5 million tweets per day as Twitter is one of the largest social networks with more than [500 million tweets per day in Q3 2018](https://www.omnicoreagency.com/twitter-statistics/). To prevent rate limit violations and save computational resources, the number of seconds for collecting live tweets was limited to a maximum of 40 seconds and one key word per request and the respective limitations were disclosed on the homepage of the app [(see Development and Testing below)](#development-and-testing).
 ```{r eval=FALSE, include=TRUE}
 pull_stream <- function(stream_topic, n){
   #withProgress(message = "Collecting tweets...", value = 0, {           # Prompting user
@@ -422,14 +428,14 @@ pull_stream <- function(stream_topic, n){
 The following code chunk tests whether the functions are set up correctly by scraping the last 200 tweets of the Twitter handle 'BredowInstitut' and the hashtag 'LeibnizWGL' as well as collecting live Tweets containing the key word 'NBA' for 20 seconds:
 ```{r eval=FALSE, include=TRUE}
 temp_tweets <- pull_tweets("BredowInstitut", 200)
-View(temp_tweets)
+temp_tweets
 temp_topics <- pull_topics("LeibnizWGL", 200)
-View(temp_topics)
+temp_topics
 temp_stream <- pull_stream("NBA", 90)
-View(temp_stream)
+temp_stream
 ```
 
-## Data analysis and visualization
+## Data Analysis and Visualization
 In this section, suitable analysis and visualization methods are developed that can be embedded in the app to assist the end-users in exploratory data analysis. For this purpose, not only the developer perspective has to be incorporated but also the user needs have to be taken into account in order to get the best representation of the data within the app afterwards. Hence, the requirements for the data analysis and visualization methods as well as available tools are assessed before determined and coding the respective functions.
  
 Based on discussions with possible app users as well as practicability considerations it was determined that the data analysis and visualization need to satisfy the following basic requirements:
@@ -468,7 +474,7 @@ Building on these examples and the respective requirements, the following method
 
 After establishing the most suitable methods of data analysis, the respective code is developed below.
 
-### Data wrangling 
+### Data Wrangling 
 
 A tweet is formed of attributes written in JSON (JavaScript Object Notation) structure and the Twitter API not only provides the tweet text itself but also additional metadata such as the username and numerical ID of the sender and a time stamp indicating when the tweet was sent. Further useful metadata include the user description, the number of followers and posted tweets as well as the user creation date. All captured features are described in more detail in the **Table** below.
 
@@ -493,7 +499,7 @@ A tweet is formed of attributes written in JSON (JavaScript Object Notation) str
 
 Note: All of the information is provided at the time of capturing the tweet.
 
-The `pull_tweets`, `pull_topics` and `pull_stream` functions programmed in the Data Preparation and Processing Section [(see Section 4.1.2](#collecting-tweets-of-specific-twitter-handles), [Section 4.1.3](#collecting-tweets-containing-specific-keywords-hashtags) and [Section 4.1.4)](#collecting-live-tweets), return a list of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package `dplyr` [see @wickham_dplyr:_2019] and the tweet creation date converted to show week days and hours separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. 
+The `pull_tweets`, `pull_topics` and `pull_stream` functions programmed in the Data Preparation and Processing Section [(see Collecting Tweets of Specific Twitter Handles](#collecting-tweets-of-specific-twitter-handles), [Section 4.1.3](#collecting-tweets-containing-specific-keywords-hashtags) and [Section Collecting Live Tweets)](#collecting-live-tweets), return a list of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package `dplyr` and the tweet creation date converted to show weekdays and hours separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. 
 ```{r eval=FALSE, include=TRUE}
 # Installing packages and loading library
 if(!require('dplyr')) install.packages('dplyr')
@@ -501,7 +507,8 @@ library('dplyr') #Data wrangling
 if(!require('lubridate')) install.packages('lubridate')
 library('lubridate') #Changing date format
 # Selecting useful rows
-temp_tweets <- temp_tweets%>% 
+data_wrangling <- function(temp_tweets){
+temp_tweets%>% 
     dplyr::select(screen_name, description, text, created_at, retweet_count,             
                   favorite_count, source, hashtags, urls_expanded_url, media_type, 
                   mentions_screen_name, followers_count, friends_count, statuses_count, 
@@ -512,23 +519,23 @@ temp_tweets <- temp_tweets%>%
                   day_of_week = wday(created_at, label = TRUE),    
                                            # Converting created_at to day of the week
                   hour = hour(created_at))            # Converting created_at to hour  
-View(temp_tweets)
-```    
+}
+```   
 
 ### Creating an Interactive Table of the Collected Tweets
 
-With the `DT` package [see @xie_dt:_2019] the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users to save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
+With the `DT` package the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users to save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
 ```{r eval=FALSE, include=TRUE}
 # Installing packages and loading library
 if(!require('DT')) install.packages('DT')
 library('DT') #creating interactive tables that can display on HTML pages
 # Rendering data table with DT to create an output in the UI component
-interactive_table <-  DT::renderDataTable({temp_tweets})
+interactive_table <-  DT::renderDataTable({data_wrangling(temp_tweets)})
 # Creating download button in the UI component and setting-up function to save collected
   # data as .csv with specified Twitter handle and system date as file name
 download <- downloadHandler(filename = function() {paste(input$twitter_topic, Sys.Date(),
-                                             '.csv', sep="_")},content = function(file){
-                                              save_as_csv(temp_tweets(), file)})
+                                         '.csv', sep="_")},content = function(file){
+                                         save_as_csv(data_wrangling(temp_tweets), file)})
 ```  
 
 The following code creates a basic Shiny app consisting only of the interactive table and download button to test wether the functions were set-up correctly:
@@ -540,45 +547,43 @@ library('DT') #creating interactive tables that can display on HTML pages
                          downloadButton("download", "Download Tweets")))
     server = function(input, output) {
     output$table <- interactive_table
-    }
+    output$download <- download}
     shinyApp(ui = ui, server = server)
 ```    
 
 ### Creating a Bar Chart Depicting the Days of the Week that the Tweets were Created
 
-To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into weekdays (day_of_week) using the `dplyr` package as shown in Section [(Section 4.2.1)](#creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
+To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into weekdays (day_of_week) using the `dplyr` package as shown on the previous page [(see Data Wrangling)](#data-wrangling). Afterwards, the data was rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
 ```{r eval=FALSE, include=TRUE}
 if(!require('plotly')) install.packages('plotly')
-library('plotly')                       #interactive plots
+library('plotly')                       # interactive plots
 tweets_per_day <- function(temp_tweets){
-  freq_table <- data.frame(table(temp_tweets$day_of_week)) 
+  tweets <- data_wrangling(temp_tweets)
+  freq_table <- data.frame(table(tweets$day_of_week)) 
                 # forming a data frame of frequency per day
-  plot <- plot_ly(x = freq_table$Var1,                     
+  plot <- plot_ly(x = freq_table$Var1,          # plotting                   
                   y = freq_table$Freq,
                   type = "bar") %>% 
     layout(title = "Tweets per Day of the Week")
-                                               # plotting
-  return(plot)
-}
+  return(plot)}
 ```
 
 ### Creating a Line Plot Depicting the Time at which the Tweets were Created
 
-To show the distribution of tweets over time, a scatter chart depicting hours on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into hours using the `dplyr` package as shown in [(Section 4.2.1)](#creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the hours (Var1) and the number of posted tweets per hour (Freq) as shown in the code chunk below:
+To show the distribution of tweets over time, a scatter chart depicting hours on the x axis and the number of tweets on the y axis was created using plotly package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into hours (hour) using the `dplyr` package as shown in the above section on [(Data Wrangling)](#data-wrangling). Afterwards, the data was rearranged into a data frame, which only contains the hours (Var1) and the number of posted tweets per hour (Freq) as shown in the code chunk below:
 ```{r eval=FALSE, include=TRUE}
 tweets_per_hour <- function(temp_tweets){
-  freq_table <- data.frame(table(temp_tweets$hour))               
+  tweets <- data_wrangling(temp_tweets)
+  freq_table <- data.frame(table(tweets$hour))               
              # forming data frame of frequency per hour
-  plot <- plot_ly(x = freq_table$Var1,                           
+  plot <- plot_ly(x = freq_table$Var1,      # plotting                   
                   y = freq_table$Freq,
                   type = "scatter",
                   mode = "line+markers") %>% 
       layout(title = "Distribution of Tweets in a Day",
            xaxis = list(title = "Hour"),
            yaxis = list(title = "Frequency"))
-                                            # plotting 
-  return(plot)
-}
+  return(plot)}
 ```
 
 ### Creating a Pie Graph Depicting the Source from which the Tweets were Sent
@@ -586,7 +591,8 @@ tweets_per_hour <- function(temp_tweets){
 To get insights into to different web-clients used to send the tweets, a pie chart depicting the percentage allocation of the source of the tweets was created using the `plotly` package. For this, a data frame was formed containing the frequency and the tweet source provided by Twitter's API (metadata: source). Afterwards, the distribution of tweet sources was plotted as interactive pie chart using the function call `plot_ly()` as shown in the code chunk below:
 ```{r eval=FALSE, include=TRUE}
 tweet_source <- function(temp_tweets){
-  temp_df <- data.frame(table(temp_tweets$source)) # forming data frame of sources
+  tweets <- data_wrangling(temp_tweets)
+  temp_df <- data.frame(table(tweets$source)) # forming data frame of sources
   colnames(temp_df) <- c("source", "freq")     # changing column names accordingly
   pie <- plot_ly(data = temp_df,                                       # plotting
                  labels = ~source,
@@ -604,7 +610,8 @@ tweet_source <- function(temp_tweets){
 Next, a function that creates a histogram depicting the distributions of the retweet and favorited count metrics was set-up. This was done by creating an overlay of histograms containing the number of retweets and favorites respectively. This histogram overlay was then plotted using plotly's `plot_ly` function call as shown in the following code lines:
 ```{r eval=FALSE, include=TRUE}
 distributions <- function(temp_tweets){
-  plot <- plot_ly(data = temp_tweets,         # plotting both RT and Fav distribution
+  tweets <- data_wrangling(temp_tweets)
+  plot <- plot_ly(data = tweets,         # plotting both RT and Fav distribution
                   alpha = 0.6) %>%
     add_histogram(x = ~retweet_count, name = "Retweet") %>%
     add_histogram(x = ~favorite_count, name = "Favorited") %>%
@@ -661,7 +668,7 @@ word_frequency <- function(temp_tweets){
 
 Lastly, network functions were created using quanteda’s `fcm()` and `textplot_network()` operations, to perform a visual analysis of the collected tweets in terms of [co-occurrences of usernames and hashtags](https://quanteda.io/articles/pkgdown/examples/twitter.html#construct-feature-occurrence-matrix-of-hashtags). The code starts with the construction of a corpus and DFM, before extracting the 50 most frequently mentioned users and hashtags.  Afterwards, a feature-occurrence matrix [FCM] is created in order to visualize the networks as shown below:
 ```{r eval=FALSE, include=TRUE}
-### Creating a network of usernames
+# Creating a network of usernames
 top_users <- function(temp_tweets){
   PostsCorpus <- corpus(temp_tweets, text_field='text')   # Creating corpus of tweet text
   Corpus <- dfm(PostsCorpus)                              # Converting into DFM
@@ -675,6 +682,7 @@ top_users <- function(temp_tweets){
 }     
 # Creating a network of hashtags
 top_hashtags <- function(temp_tweets){
+  PostsCorpus <- corpus(temp_tweets, text_field='text')   # Creating corpus of tweet text
   Corpus <- dfm(PostsCorpus)                                       # Converting into DFM
   tag_dfm <- dfm_select(Corpus, pattern = ("#*"))                # Selecting  #*hashtags
   toptag <- names(topfeatures(tag_dfm, 50))                # Getting the top 50 hashtags  
@@ -686,8 +694,9 @@ top_hashtags <- function(temp_tweets){
 }   
 ```
 
-The following code chunk tests whether the functions are set up correctly by analyzing the tweets collected above [(Section 4.1)](#collecting-live-tweets):
+The following code chunk tests whether the functions are set up correctly by analyzing the tweets collected above [(see Collecting Tweets of Specific Twitter Handles)](#collecting-tweets-of-specific-twitter-handles):
 ```{r eval=FALSE, include=TRUE}
+data_wrangling(temp_tweets)
 tweets_per_day(temp_tweets)
 tweets_per_hour(temp_tweets)
 distributions(temp_tweets)
@@ -695,20 +704,20 @@ tweet_source(temp_tweets)
 tweets_cloud(temp_tweets)
 word_frequency(temp_tweets)
 top_users(temp_tweets)
+top_hashtags(temp_tweets)
 ```
 
 ## Development and Testing 
 
-After setting up all of the required functions, they can be embedded into the Shiny app. This is done by customizing the UI and Server component as described in the above tutorial [(see Section 3.2](#user-interface-ui-component) and [Section 3.3)](#server-component). A series of apps was developed in this process, which progressed in complexity. The first examples made a simple transition from the raw R functions coded above to embedded visualization in Shiny. Afterwards, the set-up of the app was made more sophisticated by testing and adding more advanced customization features to the UI and Server components.
+After setting up all of the required functions, they can be embedded into the Shiny app. This is done by customizing the UI and Server component as described in the above tutorial [(see User Interface [UI] Component](#user-interface-ui-component) and [Server Component)](#server-component). A series of apps was developed in this process, which progressed in complexity. The first examples made a simple transition from the raw R functions coded above to embedded visualization in Shiny. Afterwards, the set-up of the app was made more sophisticated by testing and adding more advanced customization features to the UI and Server components.
 
 ### Basic Layout of the App
 
-Specifically, the UI and Server set-up process started with a sidebar layout `sidebarLayout(…)` and separate tabs using the function `mainPanel(tabsetPanel(…))` for the visualization of the charts and tables from data analysis and visualization functions coded above [(see Section 4.2)](#data-analysis-and-visualization). 
+Specifically, the UI and Server set-up process started with a sidebar layout `sidebarLayout(…)` and separate tabs using the function `mainPanel(tabsetPanel(…))` for the visualization of the charts and tables from data analysis and visualization functions coded above [(see Data Analysis and Visualization)](#data-analysis-and-visualization). 
 
-The sidebar includes text input boxes `textInput(…)` to enter Twitter handles or keywords and instructions by using the `helpText()` function as well as slider inputs `sliderInput(…)` to indicate the number of tweets or seconds. Lastly, action buttons were included with the function `actionButton()` in the sidebar to initiate the data scraping process. The inputId "twitter_handle", "twitter_topic" and "stream_topic"  were assigned to the text box inputs respectively, so that they feed right in to the Twitter data harvesting functions coded above [(see Section 4.1)](#data-preparation-and-processing). Additional HTML tags `HTML(…)` as well as further layout options were added with proceeding complexity to make the app more visually appealing for the users. The first tab was set-up as homepage giving background information about the app and how to use it. The four following tabs were set up as panels for the reactive visualization charts and table outputs. 
+The sidebar includes text input boxes `textInput(…)` to enter Twitter handles or keywords and instructions by using the `helpText()` function as well as slider inputs `sliderInput(…)` to indicate the number of tweets or seconds. Lastly, action buttons were included with the function `actionButton()` in the sidebar to initiate the data scraping process. The inputId "twitter_handle", "twitter_topic" and "stream_topic"  were assigned to the text box inputs respectively, so that they feed right in to the Twitter data harvesting functions coded above [(see Data Preparation and Processing)](#data-preparation-and-processing). Additional HTML tags `HTML(…)` as well as further layout options were added with proceeding complexity to make the app more visually appealing for the users. The first tab was set-up as homepage giving background information about the app and how to use it. The four following tabs were set up as panels for the reactive visualization charts and table outputs. 
 
 The code below shows this basic layout of the app consisting of a sidebar with text input boxes, slider inputs and action buttons to enter search queries and separate tabs for the data analysis charts and tables:
-```{r eval=FALSE, include=TRUE}
 ```{r eval=FALSE, include=TRUE}
 ####  1) UI component
 ui <- fluidPage(
@@ -736,8 +745,6 @@ ui <- fluidPage(
       # slider input
       sliderInput(inputId = "topic_num", label = "Number of Tweets",
                   min = 0, max = 18000, value = 9000, width = 200),
-      
-      
       # action button to scrape hashtags
       actionButton(inputId = "click2", width = 175, 
                    label = ("Collect tweets from"), br("the past 6-9 days"), 
@@ -780,11 +787,11 @@ shinyApp(ui = ui, server = server)
 
 The Tweets tab was set up to include an interactive table of the scraped Tweets using the output function `DT::dataTableOutput(outputId = "…")` from the DT package and a download button `downloadHandler(…)` to facilitate the export of the scraped Twitter data. As shown in the code chunk below, the click of action bottom was defined as trigger:
 ```{r eval=FALSE, include=TRUE}
-####  1) UI Component
+####  1) UI component
 ui <- fluidPage(
-  # Empty App Title
+  # Empty app title
   titlePanel(""),
-  # Setting Up Side Bar
+  # Setting up side bar
   sidebarLayout(
     sidebarPanel(width = 2,
       # Get timelines
@@ -805,11 +812,11 @@ ui <- fluidPage(
     h2("Table of scraped Tweets", align = "center"),
     p("The table with the text and further meta data of the scraped tweets can be 
       downloaded by pressing the download button on the bottom left.", align = "center"),
-    DT::dataTableOutput(outputId = "x1"),
+    DT::dataTableOutput(outputId = "table"),
     downloadButton("download", "Download Tweets")
       ))))) # Interactive plotly table output
 
-### 2) Server Component
+### 2) Server component
 server <- function(input, output, ...){
   ## Get Timelines ##
   observeEvent(input$click, {              # Defining click of action button as trigger
@@ -820,38 +827,26 @@ server <- function(input, output, ...){
     temp_tweets <- reactive({
       pull_tweets(handle, sample_size)})
     # Creating interactive table of the collected Tweets
-    m <- temp_tweets() %>% 
-      tibble::rownames_to_column()
-    d <- SharedData$new(m, ~rowname)
-    
-    output$x1 <- DT::renderDataTable({
-      m2 <- m[d$selection(),]
-      dt <- DT::datatable(m)
-      if (NROW(m2) == 0) {
-        dt
-      } else {
-        DT::formatStyle(dt, "rowname", target = "row",
-            color = DT::styleEqual(m2$rowname, rep("white", length(m2$rowname))),
-            backgroundColor = DT::styleEqual(m2$rowname, 
-                                             rep("blue", length(m2$rowname))))}})
-# Creating download button in the UI component and setting-up function to save collected 
-  # data as .csv with specified Twitter handle and system date as filename
-  output$download <- downloadHandler(filename = function() {paste(input$twitter_topic,
-                               Sys.Date(), '.csv', sep="_")}, content = function(file){
-                               save_as_csv(temp_tweets(), file)})})}
+output$table <- interactive_table
+# Creating download button 
+    output$download <- download
+})}
 ### 3) shinyApp component
 shinyApp(ui = ui, server = server)
 ```   
 
 ### Statistics Tab
 
-The Statistics tab was set-up to show the interactive charts visualizations of the tweet meta data as defined in the above section on Data analysis and Visualization [(see Section 4.2)](#data-analysis-and-visualization). The `box(plotlyOutput(outputId = "…"))` function from the `plotly` package was used for this to ensure interactivity of the charts. This functions allows users to download the charts as .png, to zoom into the charts, to reset the axes and to get and compare data when hovering over the plots. The following code chunk shows the UI and Server set-up of the Statistics tab:
+The Statistics tab was set-up to show the interactive charts visualizations of the tweet meta data as defined in the above section on Data analysis and Visualization [(see Data Analysis and Visualization)](#data-analysis-and-visualization). The `box(plotlyOutput(outputId = "…"))` function from the `plotly` package was used for this to ensure interactivity of the charts. This functions allows users to download the charts as .png, to zoom into the charts, to reset the axes and to get and compare data when hovering over the plots. The following code chunk shows the UI and Server set-up of the Statistics tab:
 ```{r eval=FALSE, include=TRUE}
-####  1) UI Component
+# Shiny related library
+if(!require('shinydashboard')) install.packages('shinydashboard')
+library('shinydashboard')
+####  1) UI component
 ui <- fluidPage(
-  # Empty App Title
+  # Empty app title
   titlePanel(""),
-  # Setting Up Side Bar
+  # Setting up side bar
   sidebarLayout(
     sidebarPanel(width = 2,
       # Get timelines
@@ -867,41 +862,37 @@ ui <- fluidPage(
                    icon = icon("users", lib = "font-awesome"))),
   # Setting-up Text Analysis Tab
    mainPanel(
-    tabsetPanel(tabPanel(
-    "Text Analysis",
-    fluidPage(
-      h2("Text analysis of scraped Tweets", align = "center"),
-      p("The word cloud and word frequency table below visualize the most frequently used 
-        terms in the text of the scraped Tweets.", align = "center"),
-      h3("Word cloud of the 100 most used words", align = "center"),
-      column(3, p("")),      # Indicating position column 8 out of a 12-wide grid system
-      box(plotOutput(outputId = "tweets_cloud")), 
-      column(4, p("")),
-      column(5, p( em("The color and size of the words indicates their frequency."), 
-                   style='font-size:10pt')),
-      column(11, p(""),
-        h3("Word Frequency Table"), align = "center"),      
-      DT::dataTableOutput(outputId = "x2"))))))) # Interactive plotly table output
+    tabsetPanel(tabPanel("Statistics",
+        fluidPage(h2("Charts of scraped Tweets", align = "center"),
+        p("The interactive charts below visualize the meta data of the scraped Tweets.",
+          align = "center"),                           # Interactive plotly table output
+        box(plotlyOutput(outputId = "tweets_per_day")),
+        box(plotlyOutput(outputId = "tweets_per_hour")),
+        box(plotlyOutput(outputId = "metric_histograms")),
+        box(plotlyOutput(outputId = "tweet_source"))))))))
 
-### 2) Server Component
+### 2) Server component
 server <- function(input, output, ...){
-  ## Get Timelines ##
+  ## Get Timelines
   observeEvent(input$click, {              # Defining click of action button as trigger
-    # Defining user handle and sample size
     handle <- isolate({as.character(input$twitter_handle)})
-    sample_size <- isolate({input$tweet_num})
+    sample_size <- isolate({input$tweet_num})    # Defining user handle and sample size
     # Pulling tweets
-    temp_tweets <- reactive({
-      pull_tweets(handle, sample_size)})
-      # Creating word cloud
-    output$tweets_cloud <- renderPlot({
-      tweets_cloud(temp_tweets())})
-    # Creating frequency table
-    output$x2 <- DT::renderDataTable({
-      word_frequency(temp_tweets())
-      }) # Interactive plotly table output
-    })  
-}
+    temp_tweets <- reactive({                                         
+      pull_tweets(handle, sample_size)})  
+    # Creating bar chart depicting the days of the week that the tweets were created
+    output$tweets_per_day <- renderPlotly({
+      tweets_per_day(temp_tweets())})
+    # Creating line plot depicting the time at which the tweets were created
+    output$tweets_per_hour <- renderPlotly({
+      tweets_per_hour(temp_tweets())})
+    # Creating histogram depicting distributions of retweet and favorited metrics
+    output$metric_histograms <- renderPlotly({
+      distributions(temp_tweets())})
+    # Creating pie graph depicting the source from which the tweets were sent
+    output$tweet_source <- renderPlotly({
+      tweet_source(temp_tweets())}
+      )})}
 ### 3) shinyApp component
 shinyApp(ui = ui, server = server)
 ```
@@ -909,12 +900,11 @@ shinyApp(ui = ui, server = server)
 ### Text Analysis Tab
 
 The Text Analysis tab shows the word cloud and word frequency table, that were set up in [(Section 4.2.6](#creating-a-word-cloud) and [Section 4.2.7)](#creating-a-word-frequency-table). To allow for a visually appealing tab layout the ´fluidPage(column(1-12,…))´ function was used, were the position of the output elements can be indicated in a 12-wide grid system. This allowed to place the word cloud with respective explanations above of the word frequency table. In addition, the interactive table output function `DT::dataTableOutput(outputId = "…")` from the `DT` package was used to create an interactive word frequency table as shown in the code below:  
-```{r eval=FALSE, include=TRUE}
-####  1) UI Component
+####  1) UI component
 ui <- fluidPage(
-  # Empty App Title
+  # Empty app title
   titlePanel(""),
-  # Setting Up Side Bar
+  # Setting up side bar
   sidebarLayout(
     sidebarPanel(width = 2,
       # Get timelines
@@ -946,7 +936,7 @@ ui <- fluidPage(
         h3("Word Frequency Table"), align = "center"),      
       DT::dataTableOutput(outputId = "x2"))))))) # Interactive plotly table output
 
-### 2) Server Component
+### 2) Server component
 server <- function(input, output, ...){
   ## Get Timelines ##
   observeEvent(input$click, {          # Defining click of action button as trigger
@@ -962,18 +952,21 @@ server <- function(input, output, ...){
     # Creating frequency table
     output$x2 <- DT::renderDataTable({
       word_frequency(temp_tweets())})         # Interactive plotly table output
-    })}
-### 3) shinyApp Component
+  })}
+### 3) shinyApp component
 shinyApp(ui = ui, server = server)
 ```
 
 ### Network Analysis Tab
 
-The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above [(see Section 4.2.8)](#creating-a-network-of-usernames-and-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
+The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above [(see Creating a Network of Usernames and Hashtags)](#creating-a-network-of-usernames-and-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
+
+}
+### 3) shinyApp component
 ```{r eval=FALSE, include=TRUE}
-####  1) UI Component
+####  1) UI component
 ui <- fluidPage(
-  # Empty App Title
+  # Empty app title
   titlePanel(""),
   # Setting up side bar
   sidebarLayout(
@@ -1003,7 +996,9 @@ ui <- fluidPage(
            frequently mentioned users and hashtags"), align = 'center', 
         style='font-size:10pt')))))))
 
-### 2) Server Component
+
+
+### 2) Server component
 server <- function(input, output, ...){
   ## Get Timelines ##
   observeEvent(input$click, {     # Defining click of action button as trigger
@@ -1021,8 +1016,7 @@ server <- function(input, output, ...){
     output$hashtag_network <- renderPlot({
       top_hashtags(temp_tweets())
       })
-    })  
-}
+    })}
 ### 3) shinyApp component
 shinyApp(ui = ui, server = server)
 ```
