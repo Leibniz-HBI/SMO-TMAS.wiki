@@ -468,7 +468,7 @@ Building on these examples and the respective requirements, the following method
 
 After establishing the most suitable methods of data analysis, the respective code is developed below.
 
-### Creating an Interactive Table of the Collected Tweets
+### Data wrangling 
 
 A tweet is formed of attributes written in JSON (JavaScript Object Notation) structure and the Twitter API not only provides the tweet text itself but also additional metadata such as the username and numerical ID of the sender and a time stamp indicating when the tweet was sent. Further useful metadata include the user description, the number of followers and posted tweets as well as the user creation date. All captured features are described in more detail in the **Table** below.
 
@@ -493,7 +493,7 @@ A tweet is formed of attributes written in JSON (JavaScript Object Notation) str
 
 Note: All of the information is provided at the time of capturing the tweet.
 
-The `pull_tweets`, `pull_topics` and `pull_stream` functions programmed in the Data Preparation and Processing Section [(see Section 4.1.2](#collecting-tweets-of-specific-twitter-handles), [Section 4.1.3](#collecting-tweets-containing-specific-keywords-hashtags) and [Section 4.1.4)](#collecting-live-tweets), return lists of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package `dplyr` and the tweet creation date converted to show week days and hours separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. With the `DT` package the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users to save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
+The `pull_tweets`, `pull_topics` and `pull_stream` functions programmed in the Data Preparation and Processing Section [(see Section 4.1.2](#collecting-tweets-of-specific-twitter-handles), [Section 4.1.3](#collecting-tweets-containing-specific-keywords-hashtags) and [Section 4.1.4)](#collecting-live-tweets), return a list of the collected tweets containing all of the data outlined in the above table. A set of useful information was extracted from this list using the data wrangling package `dplyr` [see @wickham_dplyr:_2019] and the tweet creation date converted to show week days and hours separately. In addition, a retweet/favorite ratio was calculated by diving the retweet through the favorite count. 
 ```{r eval=FALSE, include=TRUE}
 # Installing packages and loading library
 if(!require('dplyr')) install.packages('dplyr')
@@ -512,29 +512,50 @@ temp_tweets <- temp_tweets%>%
                   day_of_week = wday(created_at, label = TRUE),    
                                            # Converting created_at to day of the week
                   hour = hour(created_at))            # Converting created_at to hour  
-# Creating interactive table
-  m <- temp_tweets %>% 
-    tibble::rownames_to_column()
-  d <- SharedData$new(m, ~rowname)
-  # Rendering data table with DT to create an output in the UI component
-  output$x1 <- DT::renderDataTable({
-    m2 <- m[d$selection(),]
-    dt <- DT::datatable(m)
-    if (NROW(m2) == 0) {
-      dt
-    } else {
-   # Formatting style of the table of >0 rows for nice visualization
-      DT::formatStyle(dt, "rowname", target = "row",
-                    color = DT::styleEqual(m2$rowname, rep("white", length(m2$rowname))),
-                    backgroundColor = DT::styleEqual(m2$rowname, rep("blue", 
-                                                        length(m2$rowname))))}})
-# Creating download button in the UI component and setting-up a function to save the 
-  # collected data as .csv with specified Twitter handle and system date as filename
-output$download <- downloadHandler(filename = function() {paste(input$handle, Sys.Date(), 
-                                    '.csv', sep='_')}, content = function(file){
-                                     save_as_csv(temp_tweets(), file)})
-```   
-      
+View(temp_tweets)
+```    
+
+### Creating an Interactive Table of the Collected Tweets
+
+With the `DT` package [see @xie_dt:_2019] the extracted list was then be converted into an interactive table, which can be sorted and filtered right on the apps' web site. In addition, a download button was added which makes it easy for the end-users to save the collected Twitter data. For this, the wrapped data was rendered as `DT:DataTable` and `downloadHandler` in the UI component as shown in the code below:
+```{r eval=FALSE, include=TRUE}
+# Installing packages and loading library
+if(!require('DT')) install.packages('DT')
+library('DT') #creating interactive tables that can display on HTML pages
+# Rendering data table with DT to create an output in the UI component
+interactive_table <-  DT::renderDataTable({  
+      m2 <- m[d$selection(),]
+      dt <- DT::datatable(m)
+      if (NROW(m2) == 0) {
+        dt
+      } else {
+        DT::formatStyle(dt, "rowname", target = "row",
+                        color = DT::styleEqual(m2$rowname, rep("white", length(m2$rowname))),
+                        backgroundColor = DT::styleEqual(m2$rowname, rep("blue", length(m2$rowname))))
+      }
+    })
+    #Download table as .csv and creating a function to use input twitter handle and system date as file name
+download <- downloadHandler(filename = function() {paste(input$twitter_topic, Sys.Date(), '.csv', sep="_")},
+                                       content = function(file){
+                                         save_as_csv(temp_tweets(), file)
+                                       })
+```  
+
+The following code creates a basic Shiny app consisting only of the interactive table and download button to test wether the functions were set-up correctly:
+```{r eval=FALSE, include=TRUE}
+# Creating interactive table of Tweets and download button
+ ui = fluidPage(fluidRow(column(12,  DT::dataTableOutput(outputId = "table")
+          downloadButton("download", "Download Tweets"))))
+    server = function(input, output) {
+          m <- temp_tweets %>% 
+      tibble::rownames_to_column()
+    d <- SharedData$new(m, ~rowname)
+    output$table <- interactive_table
+    output$download <- download
+    }
+    shinyApp(ui = ui, server = server)
+```    
+
 ### Creating a Bar Chart Depicting the Days of the Week that the Tweets were Created
 
 To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into weekdays (day_of_week) using the `dplyr` package as shown in Section [(Section 4.2.1)](#creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
