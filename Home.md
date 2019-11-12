@@ -536,7 +536,7 @@ output$download <- downloadHandler(filename = function() {paste(input$handle, Sy
       
 ### Creating a Bar Chart Depicting the Days of the Week that the Tweets were Created
 
-To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into week days (day_of_week) using the `dplyr` package as shown in Section [(see Section 4.2.1)](#Creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
+To get insights into to temporal structure of the collected data, a simple bar chart depicting the days of the week on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into weekdays (day_of_week) using the `dplyr` package as shown in Section [(Section 4.2.1)](#creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the days of the week (Var1) and the number of posted tweets per day (Freq) as shown in the code chunk below:
 ```{r eval=FALSE, include=TRUE}
 if(!require('plotly')) install.packages('plotly')
 library('plotly')                       #interactive plots
@@ -554,7 +554,7 @@ tweets_per_day <- function(temp_tweets){
 
 ### Creating a Line Plot Depicting the Time at which the Tweets were Created
 
-To show the distribution of tweets over time, a scatter chart depicting hours on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into hours using the `dplyr` package as shown in [(Section 4.2.1)](#Creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the hours (Var1) and the number of posted tweets per hour (Freq) as shown in the code chunk below:
+To show the distribution of tweets over time, a scatter chart depicting hours on the x axis and the number of tweets on the y axis was created using the `plotly` package. For this, the time stamp provided by Twitter's API (metadata: created_at), was mutated into hours using the `dplyr` package as shown in [(Section 4.2.1)](#creating_an_interactive_table_of_the_collected_tweets). Afterwards, the data was rearranged into a data frame, which only contains the hours (Var1) and the number of posted tweets per hour (Freq) as shown in the code chunk below:
 ```{r eval=FALSE, include=TRUE}
 tweets_per_hour <- function(temp_tweets){
   freq_table <- data.frame(table(temp_tweets$hour))               
@@ -677,7 +677,7 @@ top_hashtags <- function(temp_tweets){
 }   
 ```
 
-The following code chunk tests whether the functions are set up correctly by analyzing the tweets scraped in [Section 4.1.1 above](#enabling-twitter-authentication):
+The following code chunk tests whether the functions are set up correctly by analyzing the tweets collected above [(Section 4.1)](#collecting-live-tweets):
 ```{r eval=FALSE, include=TRUE}
 tweets_per_day(temp_tweets)
 tweets_per_hour(temp_tweets)
@@ -694,7 +694,7 @@ After setting up all of the required functions, they can be embedded into the Sh
 
 ### Basic Layout of the App
 
-Specifically, the UI and Server set-up process started with a sidebar layout `sidebarLayout(…)` and separate tabs using the function `mainPanel(tabsetPanel(…))` for the visualization of the charts and tables from data analysis and visualization functions coded above [(See Section 4.2)](#data-analysis-and-visualization). 
+Specifically, the UI and Server set-up process started with a sidebar layout `sidebarLayout(…)` and separate tabs using the function `mainPanel(tabsetPanel(…))` for the visualization of the charts and tables from data analysis and visualization functions coded above [(see Section 4.2)](#data-analysis-and-visualization). 
 
 The sidebar includes text input boxes `textInput(…)` to enter Twitter handles or keywords and instructions by using the `helpText()` function as well as slider inputs `sliderInput(…)` to indicate the number of tweets or seconds. Lastly, action buttons were included with the function `actionButton()` in the sidebar to initiate the data scraping process. The inputId "twitter_handle", "twitter_topic" and "stream_topic"  were assigned to the text box inputs respectively, so that they feed right in to the Twitter data harvesting functions coded above [(see Section 4.1)](#data-preparation-and-processing). Additional HTML tags `HTML(…)` as well as further layout options were added with proceeding complexity to make the app more visually appealing for the users. The first tab was set-up as homepage giving background information about the app and how to use it. The four following tabs were set up as panels for the reactive visualization charts and table outputs. 
 
@@ -896,7 +896,7 @@ shinyApp(ui = ui, server = server)
 
 ### Text Analysis Tab
 
-The Text Analysis tab shows the word cloud and word frequency table, that were set up in [(Section 4.2.6](#setting-up-a-function-to-create-a-word-cloud) and [Section 4.2.7)](#setting-up-a-function-to-create-a-word-frequency-table). To allow for a visually appealing tab layout the ´fluidPage(column(1-12,…))´ function was used, were the position of the output elements can be indicated in a 12-wide grid system. This allowed to place the word cloud with respective explanations above of the word frequency table. In addition, the interactive table output function `DT::dataTableOutput(outputId = "…")` from the `DT` package was used to create an interactive word frequency table as shown in the code below:  
+The Text Analysis tab shows the word cloud and word frequency table, that were set up in [(Section 4.2.6](#creating-a-word-cloud) and [Section 4.2.7)](#creating-a-word-frequency-table). To allow for a visually appealing tab layout the ´fluidPage(column(1-12,…))´ function was used, were the position of the output elements can be indicated in a 12-wide grid system. This allowed to place the word cloud with respective explanations above of the word frequency table. In addition, the interactive table output function `DT::dataTableOutput(outputId = "…")` from the `DT` package was used to create an interactive word frequency table as shown in the code below:  
 ```{r eval=FALSE, include=TRUE}
 ####  1) UI Component
 ui <- fluidPage(
@@ -957,7 +957,7 @@ shinyApp(ui = ui, server = server)
 
 ### Network Analysis Tab
 
-The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above in [(Section 4.2.8](#setting-up-a-function-to-create-a-network-of-usernames) and [Section 4.2.9)](#setting-up-a-function-to-create-a-network-of-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
+The Network Analysis tab shows the co-occurrence networks of the 50 most frequently mentioned users and hashtags that were coded above [(see Section 4.2.8)](#creating-a-network-of-usernames-and-hashtags). Shiny's default output plots were used, as it was not possible to embed the network graphs with `plotly`. Using Shiny's default plot output operations `plotOutput(outputId = "user_network")` and ´renderPlot(…)` means that the end-users cannot customize the network graphs interactively but they can still save them by right clicking on the plots. In addition, a short definition of in the network edges was included as explanation for the users and a visually appealing tab layout was chosen as shown the subsequent code chunk:
 ```{r eval=FALSE, include=TRUE}
 ####  1) UI Component
 ui <- fluidPage(
