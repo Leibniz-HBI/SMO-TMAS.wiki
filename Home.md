@@ -1,6 +1,6 @@
 # Using Interactive Shiny Apps for Twitter Data Analysis: An introductory Tutorial
 Author: Jason Young,
-Date: 10.11.2019
+Date: 12.11.2019
 
 # Abstract
 This tutorial describes the theory, development and practical use of Shiny, which is an R-package for building interactive web applications [apps]. It builds on the practical case of developing a Shiny app to collect and analyze Twitter data. With a hands-on approach the tutorial guides through the programming basics and the development of the app, which is available at: https://jason-young.shinyapps.io/twitter-analysis.
