@@ -378,7 +378,7 @@ pull_tweets <- function(twitter_handle, n){
   # tweet collection has started <- only works when Shiny app is running
   tweets <- get_timelines(twitter_handle,        # twitter_handle = text input by user                                          
                           n = n,             # n =  specified number of tweets by user
-                          excludeReplies = TRUE) %>%                                     
+                          excludeReplies = TRUE)                                     
                                          # Excluding replies (i.e. only source tweets)
   # incProgress(message = "Finished collecting tweets!") Prompting the user that tweet 
   # collection has finished <- only works when Shiny app is running
@@ -396,7 +396,7 @@ pull_topics <- function(twitter_topic, n){
   tweets <- search_tweets(twitter_topic,     # twitter_topic = text input by user
                          n = n,         # n =  specified number of tweets by user                                                  
                          include_rts = FALSE,               # Excluding retweets
-                         retryOnRateLimit=120) %>%                                       
+                         retryOnRateLimit=120)                                       
                                         # wait and retry when rate limit reached
   #incProgress(message = "Finished collecting tweets!")           # Prompting user
   return(tweets)
@@ -411,8 +411,9 @@ Lastly, a function that queries Twitter's STREAM API was set-up, to allow users 
 pull_stream <- function(stream_topic, n){
   #withProgress(message = "Collecting tweets...", value = 0, {           # Prompting user
     tweets <- stream_tweets(stream_topic,             # stream_topic = text input by user
-                            timeout = n)   # n =  specified number of tweets by user                                 
+                            timeout = n)  # n =  specified number of tweets by user                                 
     #incProgress(message = "Finished collecting tweets!")            # Prompting the user
+    #showNotification("Data has been collected - Please change tab to see analysis!")
     return(tweets)
   #})    # To include prompting messages <- only works when Shiny app is running
 }
