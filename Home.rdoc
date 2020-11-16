@@ -41,7 +41,7 @@ In a nutshell, Shiny apps can be characterized as:
 # How to Build a Basic Shiny App
 
 There is a large and active Shiny developer community and there are many useful teaching aids and tutorials to learn how to build Shiny apps for free such as [*Shiny Fundamentals with R*](https://www.datacamp.com/tracks/shiny-fundamentals-with-r) provided by DataCamp, [*Learn Shiny*](https://shiny.rstudio.com) available on the official Shiny web site or [*Building Shiny Apps*](http://deanattali.com/blog/building-shiny-apps-tutorial/) a by Dean Attali. R Studio also provides a handy [*cheatsheet*](https://rstudio.com/resources/cheatsheets/) on the RStudio web site to remember all the specific coding details. In addition, the Shiny package also has eleven built-in, self-contained Shiny apps as examples to demonstrate how Shiny works. The examples can be accessed with the following code:
-```{r eval=FALSE, include=TRUE}
+```r eval=FALSE, include=TRUE
 library(shiny)
 runExample()
 #Shows the name of the 11 examples
